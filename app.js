@@ -183,7 +183,7 @@ function showToast(message) {
 async function sharePage() {
   const shareData = {
     title: document.title,
-    text: "A clear, evidence-aware guide to fasting, autophagy, and safety.",
+    text: "A clear, evidence-aware guide to fasting, autophagy, tumor claims, insulin, and safety.",
     url: window.location.href
   };
 

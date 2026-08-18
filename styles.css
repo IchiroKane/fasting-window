@@ -1675,6 +1675,333 @@ p {
   color: var(--ink-strong);
 }
 
+.claims-section {
+  color: #edf6f0;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(220, 233, 138, 0.13), transparent 30rem),
+    radial-gradient(circle at 94% 86%, rgba(207, 108, 82, 0.12), transparent 28rem),
+    #0c2a25;
+}
+
+.claims-heading .section-number,
+.claims-heading .eyebrow {
+  color: var(--lime);
+}
+
+.claims-heading h2 {
+  color: #f4f8f5;
+}
+
+.claims-heading > div:last-child > p {
+  color: rgba(235, 244, 238, 0.68);
+}
+
+.claim-verdict-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.claim-verdict {
+  position: relative;
+  display: flex;
+  min-height: 560px;
+  padding: clamp(28px, 4vw, 43px);
+  overflow: hidden;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-lg);
+}
+
+.claim-verdict::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--coral);
+  content: "";
+}
+
+.claim-verdict-insulin::before {
+  background: var(--lime);
+}
+
+.claim-verdict-top {
+  display: flex;
+  margin-bottom: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.claim-topic {
+  color: rgba(244, 248, 245, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.claim-status {
+  padding: 6px 9px;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.claim-status-red {
+  color: #f0a08c;
+  background: rgba(207, 108, 82, 0.12);
+}
+
+.claim-status-amber {
+  color: #e8cd75;
+  background: rgba(220, 233, 138, 0.1);
+}
+
+.claim-verdict h3 {
+  max-width: 520px;
+  margin-bottom: 18px;
+  color: #f4f8f5;
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
+}
+
+.claim-verdict > p {
+  margin-bottom: 34px;
+  color: rgba(235, 244, 238, 0.65);
+  font-size: 0.82rem;
+}
+
+.claim-numbers {
+  margin: auto 0 25px;
+}
+
+.claim-numbers > div {
+  display: grid;
+  padding: 17px 0;
+  grid-template-columns: minmax(105px, 0.36fr) 1fr;
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.claim-numbers dt {
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.claim-numbers dd {
+  margin: 0;
+  color: rgba(235, 244, 238, 0.64);
+  font-size: 0.7rem;
+  line-height: 1.65;
+}
+
+.claim-numbers dd strong {
+  display: block;
+  color: #f4f8f5;
+  font-size: 0.8rem;
+}
+
+.claim-source-link {
+  align-self: flex-start;
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  text-underline-offset: 4px;
+}
+
+.signal-board {
+  display: grid;
+  margin-top: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+}
+
+.signal-board > article {
+  padding: clamp(28px, 4vw, 43px);
+}
+
+.signal-board > article + article {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.signal-board-kicker {
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.signal-board h3 {
+  margin: 12px 0 32px;
+  color: #f4f8f5;
+}
+
+.signal-board ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  list-style: none;
+}
+
+.signal-board li {
+  display: grid;
+  padding: 14px 0;
+  grid-template-columns: 80px 1fr;
+  gap: 17px;
+  align-items: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.signal-board li p {
+  margin: 0;
+  color: rgba(235, 244, 238, 0.64);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.signal-level {
+  display: inline-flex;
+  padding: 5px 7px;
+  justify-content: center;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.signal-high {
+  color: #dce98a;
+  background: rgba(220, 233, 138, 0.12);
+}
+
+.signal-mid {
+  color: #b7d9ce;
+  background: rgba(114, 183, 164, 0.13);
+}
+
+.signal-mixed {
+  color: #efbd72;
+  background: rgba(239, 189, 114, 0.12);
+}
+
+.signal-low {
+  color: #f0a08c;
+  background: rgba(207, 108, 82, 0.14);
+}
+
+.anecdote-audit {
+  display: grid;
+  margin-top: 18px;
+  padding: clamp(30px, 5vw, 56px);
+  grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(35px, 6vw, 80px);
+  color: #17352f;
+  background: var(--lime);
+  border-radius: var(--radius-lg);
+}
+
+.anecdote-audit .mini-label {
+  color: #3c6258;
+}
+
+.anecdote-audit h3 {
+  margin: 12px 0 0;
+  color: #15362f;
+  font-size: clamp(1.8rem, 3.3vw, 2.9rem);
+}
+
+.anecdote-audit ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 30px;
+  list-style: none;
+}
+
+.anecdote-audit li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+}
+
+.anecdote-audit li > span {
+  color: #4f7168;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.anecdote-audit li p {
+  margin: 0;
+  color: #3c5c54;
+  font-size: 0.7rem;
+  line-height: 1.65;
+}
+
+.anecdote-audit li strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #17352f;
+}
+
+.autophagy-cancer-note {
+  display: grid;
+  margin-top: 18px;
+  padding: clamp(28px, 4vw, 43px);
+  grid-template-columns: 78px 1fr;
+  gap: 28px;
+  align-items: center;
+  background: rgba(207, 108, 82, 0.1);
+  border: 1px solid rgba(240, 160, 140, 0.26);
+  border-radius: var(--radius-lg);
+}
+
+.autophagy-cancer-mark {
+  display: grid;
+  width: 78px;
+  height: 78px;
+  place-items: center;
+  color: #f0a08c;
+  border: 1px solid rgba(240, 160, 140, 0.5);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+}
+
+.autophagy-cancer-note .mini-label {
+  color: #f0a08c;
+}
+
+.autophagy-cancer-note h3 {
+  margin: 9px 0 10px;
+  color: #f4f8f5;
+}
+
+.autophagy-cancer-note p {
+  max-width: 850px;
+  margin: 0;
+  color: rgba(235, 244, 238, 0.65);
+  font-size: 0.77rem;
+}
+
 .methods-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2267,6 +2594,22 @@ p {
   border-top: 1px solid var(--line-strong);
 }
 
+.source-group-label {
+  padding: 38px 10px 13px;
+  color: var(--green);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.source-list > .source-group-label:first-child {
+  padding-top: 13px;
+}
+
 .source-item {
   display: grid;
   grid-template-columns: 56px 1fr 28px;
@@ -2716,6 +3059,25 @@ p {
     grid-template-columns: 1fr;
   }
 
+  .claim-verdict-grid,
+  .signal-board,
+  .anecdote-audit {
+    grid-template-columns: 1fr;
+  }
+
+  .claim-verdict {
+    min-height: 0;
+  }
+
+  .signal-board > article + article {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 0;
+  }
+
+  .anecdote-audit {
+    gap: 40px;
+  }
+
   .long-fast-panel {
     grid-template-columns: auto 1fr;
   }
@@ -2931,6 +3293,44 @@ p {
     grid-template-columns: 1fr;
   }
 
+  .claim-verdict,
+  .signal-board > article,
+  .anecdote-audit,
+  .autophagy-cancer-note {
+    padding: 28px 23px;
+    border-radius: var(--radius-md);
+  }
+
+  .claim-verdict-top {
+    margin-bottom: 36px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .claim-numbers > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .signal-board li {
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+  }
+
+  .anecdote-audit ol {
+    grid-template-columns: 1fr;
+  }
+
+  .autophagy-cancer-note {
+    grid-template-columns: 1fr;
+  }
+
+  .autophagy-cancer-mark {
+    width: 60px;
+    height: 60px;
+    font-size: 1.3rem;
+  }
+
   .methods-grid,
   .breaks-grid {
     grid-template-columns: 1fr;
@@ -2986,6 +3386,10 @@ p {
     grid-template-columns: 38px 1fr 20px;
     padding: 18px 0;
     gap: 10px;
+  }
+
+  .source-group-label {
+    padding: 32px 0 12px;
   }
 
   .source-item:hover {
@@ -3129,6 +3533,7 @@ p {
   }
 
   .autophagy-section,
+  .claims-section,
   .safety-section,
   .site-footer {
     color: #17352f;
@@ -3138,12 +3543,16 @@ p {
   .autophagy-copy h2,
   .autophagy-copy > p,
   .autophagy-copy .large-copy,
+  .claims-heading h2,
+  .claims-heading > div:last-child > p,
   .safety-heading h2,
   .safety-heading > p:last-child {
     color: #17352f;
   }
 
   .evidence-grid,
+  .claim-verdict-grid,
+  .signal-board,
   .methods-grid,
   .breaks-grid,
   .outcome-grid,
@@ -3152,6 +3561,9 @@ p {
   }
 
   .evidence-card,
+  .claim-verdict,
+  .signal-board,
+  .autophagy-cancer-note,
   .translation-panel {
     color: #17352f;
     background: #ffffff;
@@ -3161,12 +3573,29 @@ p {
 
   .evidence-card h3,
   .evidence-card p,
+  .claim-verdict h3,
+  .claim-verdict > p,
+  .claim-numbers dd,
+  .claim-numbers dd strong,
+  .signal-board h3,
+  .signal-board li p,
+  .autophagy-cancer-note h3,
+  .autophagy-cancer-note p,
   .translation-panel h3,
   .translation-panel p {
     color: #17352f;
   }
 
+  .anecdote-audit {
+    color: #17352f;
+    background: #eef3d2;
+    break-inside: avoid;
+  }
+
   .method-card,
+  .claim-verdict,
+  .signal-board > article,
+  .autophagy-cancer-note,
   .outcome-card,
   .break-card,
   .safety-card,
