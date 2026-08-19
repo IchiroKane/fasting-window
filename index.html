@@ -3,798 +3,932 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2efe5">
+  <meta name="theme-color" content="#f3f1e8">
   <meta name="color-scheme" content="light dark">
-  <title>The Health Standard | An evidence-based prevention field guide</title>
-  <meta name="description" content="A practical, evidence-ranked guide to food, movement, sleep, safer kitchen choices, supplements, screening, and long-term disease prevention.">
-  <meta property="og:title" content="The Health Standard">
-  <meta property="og:description" content="Build better defaults for food, training, recovery, safer household choices, and preventive care without health hype.">
+  <title>The Fasting Window | A plain-language guide</title>
+  <meta name="description" content="A clear, evidence-aware guide to fasting from 0 to 120+ hours, including autophagy, tumor claims, insulin sensitivity, safety, and practical methods.">
+  <meta property="og:title" content="The Fasting Window">
+  <meta property="og:description" content="What happens during a fast, without the hype. Explore the timeline, autophagy, tumor and insulin claims, safety, and practical methods.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ichirokane.github.io/fasting-window/">
   <meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://ichirokane.github.io/fasting-window/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2315221d%27/%3E%3Cpath%20d=%27M16%2035h10l5-15%207%2027%205-12h6%27%20fill=%27none%27%20stroke=%27%23d9ef72%27%20stroke-width=%275%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a443d'/%3E%3Cpath d='M17 32c0-9 6-16 15-16s15 7 15 16-6 16-15 16-15-7-15-16Z' fill='none' stroke='%23dce98a' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23dce98a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script>
-    try {
-      const savedTheme = localStorage.getItem("health-standard-theme");
-      const theme = savedTheme === "light" || savedTheme === "dark"
-        ? savedTheme
-        : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    (function () {
+      var theme = null;
+      try {
+        var saved = localStorage.getItem("fasting-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch (error) {}
+      // Dark styling is keyed off data-theme alone, so resolve the OS preference before first paint.
+      if (!theme) {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
-    } catch (error) {}
+    }());
   </script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to the guide</a>
+  <a class="skip-link" href="#main">Skip to the guide</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="The Health Standard home">
+      <a class="brand" href="#top" aria-label="The Fasting Window, back to top">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M3 18h7l4-11 5 19 4-8h6"></path></svg>
+          <span></span>
         </span>
         <span class="brand-copy">
-          <strong>The Health Standard</strong>
-          <small>prevention field manual</small>
+          <strong>The Fasting Window</strong>
+          <small>an evidence guide</small>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#start">Start</a>
-        <a href="#eat">Eat</a>
-        <a href="#shop">Shop</a>
-        <a href="#kitchen">Kitchen</a>
-        <a href="#train">Train</a>
-        <a href="#prevent">Prevent</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#autophagy">Autophagy</a>
+        <a href="#claims">Claims</a>
+        <a href="#methods">Methods</a>
+        <a href="#safety">Safety</a>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-button theme-toggle" type="button" aria-label="Switch color theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.6 8.6 0 0 1 8.8 4 8.7 8.7 0 1 0 20 15.2Z"></path></svg>
+        <button class="icon-button share-button" type="button" aria-label="Share this guide" title="Share this guide">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="2.5"></circle>
+            <circle cx="6" cy="12" r="2.5"></circle>
+            <circle cx="18" cy="19" r="2.5"></circle>
+            <path d="m8.2 10.8 7.5-4.4M8.2 13.2l7.5 4.4"></path>
+          </svg>
         </button>
-        <button class="icon-button share-button" type="button" aria-label="Share this guide">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5 8.5 8.5 0 1 0 20.5 15.3Z"></path>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main">
     <section class="hero" id="top">
+      <div class="ambient ambient-one" aria-hidden="true"></div>
+      <div class="ambient ambient-two" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="edition-line">
-            <span>US edition</span>
-            <span>Reviewed August 2026</span>
+        <div class="hero-copy">
+          <p class="eyebrow reveal">A plain-language guide to fasting</p>
+          <h1 class="reveal">What happens when you <em>stop eating?</em></h1>
+          <p class="hero-lede reveal">
+            Your body changes fuel sources in stages. Some changes are well understood.
+            Others, especially the timing of autophagy in people, are still being studied.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="button button-primary" href="#timeline">
+              Explore the timeline
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a class="button button-quiet" href="#safety">Read safety first</a>
           </div>
-          <p class="eyebrow">An evidence-based prevention playbook</p>
-          <h1>Health is built in ordinary days.</h1>
-          <p class="hero-intro">Food, movement, sleep, safer household choices, and preventive care matter. Perfection, fear, and expensive wellness products do not.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#start">Build your baseline</a>
-            <a class="button button-ghost" href="#sources">See the evidence</a>
-          </div>
-          <div class="hero-trust">
-            <span>Plain language</span>
-            <span>Risk-proportional</span>
-            <span>No sponsored products</span>
+          <div class="hero-meta reveal" aria-label="Guide details">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"></path></svg>
+              Human evidence labeled
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="9"></circle></svg>
+              0 to 120+ hours
+            </span>
+            <span>Reviewed Aug 2026</span>
           </div>
         </div>
 
-        <div class="hero-instrument reveal" role="group" aria-label="The five layers of a prevention plan">
-          <div class="instrument-top">
-            <span class="instrument-label">Health stack / 05 layers</span>
-            <span class="live-dot">Evidence on</span>
+        <div class="hero-art reveal" aria-label="Illustration of a cell recycling worn components">
+          <div class="cell-orbit" aria-hidden="true">
+            <div class="orbit orbit-outer">
+              <span class="orbit-dot dot-one"></span>
+              <span class="orbit-dot dot-two"></span>
+            </div>
+            <div class="orbit orbit-middle"></div>
+            <div class="cell-core">
+              <svg viewBox="0 0 160 160">
+                <path class="cell-ring" d="M80 18c29 0 55 20 61 48 7 31-11 63-41 74-31 11-67-3-78-34C10 72 29 34 61 22c6-2 12-4 19-4Z"></path>
+                <path class="recycle-path" d="M58 62c6-11 19-17 31-13l5 2m8 13c6 11 4 25-5 34l-4 3m-17 8c-13-1-24-10-27-23l-1-5"></path>
+                <path class="recycle-arrow" d="m88 43 8 9-12 3M105 92l-12 2 2 12M54 91l-6-11 11-4"></path>
+                <circle class="cell-piece piece-one" cx="73" cy="71" r="7"></circle>
+                <rect class="cell-piece piece-two" x="84" y="76" width="15" height="8" rx="4" transform="rotate(22 91.5 80)"></rect>
+                <circle class="cell-piece piece-three" cx="75" cy="94" r="4"></circle>
+              </svg>
+              <span>cellular<br>recycling</span>
+            </div>
+            <span class="art-label label-fuel">fuel shift</span>
+            <span class="art-label label-ketones">ketones</span>
+            <span class="art-label label-repair">repair signals</span>
           </div>
-          <div class="stack-visual">
-            <article class="stack-row stack-row-primary">
-              <span>01</span>
-              <div><strong>Eat well</strong><small>Plants, fiber, protein, healthy fats</small></div>
-              <i style="--fill: 96%"></i>
-            </article>
-            <article class="stack-row">
-              <span>02</span>
-              <div><strong>Build capacity</strong><small>Cardio, strength, less sitting</small></div>
-              <i style="--fill: 88%"></i>
-            </article>
-            <article class="stack-row">
-              <span>03</span>
-              <div><strong>Recover</strong><small>Sleep, connection, oral health</small></div>
-              <i style="--fill: 80%"></i>
-            </article>
-            <article class="stack-row">
-              <span>04</span>
-              <div><strong>Reduce exposure</strong><small>Smoke, alcohol, UV, radon, heat</small></div>
-              <i style="--fill: 70%"></i>
-            </article>
-            <article class="stack-row">
-              <span>05</span>
-              <div><strong>Use medicine</strong><small>Vaccines, screening, treatment</small></div>
-              <i style="--fill: 62%"></i>
-            </article>
+
+          <div class="truth-card">
+            <span class="truth-icon" aria-hidden="true">i</span>
+            <p><strong>The honest answer:</strong> there is no proven hour when human autophagy suddenly "switches on."</p>
           </div>
-          <p class="instrument-note"><strong>Order matters.</strong> Fix the foundation before optimizing containers, labels, or supplements.</p>
         </div>
       </div>
 
-      <div class="container evidence-ribbon reveal">
+      <div class="container evidence-strip reveal">
         <article>
-          <span class="evidence-dot evidence-dot-strong"></span>
-          <div><strong>Established</strong><small>Supported by guidelines or consistent human evidence</small></div>
+          <strong>12 to 36 h</strong>
+          <span>Common range for a stronger shift toward fat and ketones. Timing varies.</span>
         </article>
         <article>
-          <span class="evidence-dot evidence-dot-context"></span>
-          <div><strong>Context matters</strong><small>Useful for certain people, doses, or situations</small></div>
+          <strong>No magic hour</strong>
+          <span>Autophagy already runs at a baseline level and cannot be timed with a home clock.</span>
         </article>
         <article>
-          <span class="evidence-dot evidence-dot-uncertain"></span>
-          <div><strong>Still uncertain</strong><small>Reasonable precaution, but outcomes are not proven</small></div>
+          <strong>24+ h</strong>
+          <span>Prolonged fasting brings more risk, not guaranteed extra benefit.</span>
         </article>
       </div>
     </section>
 
-    <aside class="scope-note">
+    <aside class="scope-note" aria-label="Important context">
       <div class="container scope-inner">
-        <span>Read this first</span>
-        <p>No routine can eliminate cancer or guarantee a long life. This guide ranks practical prevention actions; it does not replace care for symptoms, diagnoses, pregnancy, medications, or individual risk.</p>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 10v6M12 7h.01"></path>
+        </svg>
+        <p>
+          <strong>Bodies are not stopwatches.</strong>
+          These ranges are useful landmarks, not promises. Your last meal, activity, sleep,
+          health, and usual diet all change the timing.
+        </p>
       </div>
     </aside>
 
-    <section class="section start-section" id="start">
+    <section class="section timeline-section" id="timeline">
       <div class="container">
         <header class="section-heading reveal">
           <div>
             <span class="section-number">01</span>
-            <p class="eyebrow">Start with the foundation</p>
+            <p class="eyebrow">The fasting timeline</p>
           </div>
           <div>
-            <h2>The order of operations</h2>
-            <p>A healthy life is not a scavenger hunt for toxins. Make high-return choices automatic, then add smaller precautions where they are easy.</p>
+            <h2>Follow the fuel shift</h2>
+            <p>Move the slider for a quick view, then scroll through each stage for the fuller picture.</p>
           </div>
         </header>
 
-        <div class="priority-grid">
-          <article class="priority-card priority-card-featured reveal">
-            <span class="priority-index">A</span>
+        <div class="timeline-explorer reveal">
+          <div class="explorer-top">
             <div>
-              <span class="evidence-pill evidence-pill-strong">Daily foundation</span>
-              <h3>Eat mostly real food</h3>
-              <p>Build around vegetables, fruit, beans, lentils, whole grains, nuts, seeds, eggs, plain dairy, fish, and minimally processed proteins.</p>
+              <span class="mini-label">Time since last calories</span>
+              <output id="hour-output" for="hour-slider">16 hours</output>
             </div>
-          </article>
-          <article class="priority-card reveal">
-            <span class="priority-index">B</span>
-            <div>
-              <span class="evidence-pill evidence-pill-strong">High impact</span>
-              <h3>Train heart and muscle</h3>
-              <p>Move most days, accumulate cardio, and strength-train every major muscle group at least twice weekly.</p>
-            </div>
-          </article>
-          <article class="priority-card reveal">
-            <span class="priority-index">C</span>
-            <div>
-              <span class="evidence-pill evidence-pill-strong">High impact</span>
-              <h3>Protect sleep</h3>
-              <p>Give adults 7–9 hours with a regular schedule. Treat persistent insomnia and possible sleep apnea as health issues.</p>
-            </div>
-          </article>
-          <article class="priority-card reveal">
-            <span class="priority-index">D</span>
-            <div>
-              <span class="evidence-pill evidence-pill-strong">If relevant, first</span>
-              <h3>Remove the big exposures</h3>
-              <p>No tobacco. Minimize alcohol. Avoid tanning beds, secondhand smoke, uncontrolled radon, and unprotected workplace hazards.</p>
-            </div>
-          </article>
-          <article class="priority-card reveal">
-            <span class="priority-index">E</span>
-            <div>
-              <span class="evidence-pill evidence-pill-context">Personalized</span>
-              <h3>Know and treat your numbers</h3>
-              <p>Blood pressure, lipids, and glucose can cause silent damage. Lifestyle and indicated medical treatment work together.</p>
-            </div>
-          </article>
-          <article class="priority-card reveal">
-            <span class="priority-index">F</span>
-            <div>
-              <span class="evidence-pill evidence-pill-context">Age and risk based</span>
-              <h3>Vaccinate and screen</h3>
-              <p>HPV and hepatitis B vaccines prevent cancers. Evidence-based screening can find disease early or prevent it.</p>
-            </div>
-          </article>
-        </div>
+            <span class="explorer-note">Approximate, not diagnostic</span>
+          </div>
 
-        <div class="guardrail reveal">
-          <div class="guardrail-mark" aria-hidden="true">80/20</div>
-          <div>
-            <span class="mini-label">Priority guardrail</span>
-            <h3>Do not spend more energy fearing a plastic lid than fixing sleep, movement, blood pressure, tobacco, alcohol, or diet.</h3>
+          <div class="slider-wrap">
+            <input id="hour-slider" type="range" min="0" max="120" step="1" value="16" aria-describedby="slider-help">
+            <div class="slider-labels" aria-hidden="true">
+              <span>0</span>
+              <span>12</span>
+              <span>24</span>
+              <span>48</span>
+              <span>72</span>
+              <span>120+</span>
+            </div>
+          </div>
+          <p class="visually-hidden" id="slider-help">Choose the number of hours since your last calories to see the likely fasting stage.</p>
+
+          <div class="stage-panel" id="stage-panel" aria-live="polite">
+            <div class="stage-kicker">
+              <span class="stage-index" id="stage-index">Stage 3 of 8</span>
+              <span class="confidence confidence-solid" id="stage-confidence">Well established</span>
+            </div>
+            <div class="stage-grid">
+              <div>
+                <span class="mini-label" id="stage-range">12 to 18 hours</span>
+                <h3 id="stage-title">The metabolic switch begins</h3>
+              </div>
+              <p id="stage-description">Liver glycogen is lower, fat use rises, and the liver starts making more ketones. The exact timing varies widely.</p>
+              <dl class="stage-facts">
+                <div>
+                  <dt>Main shift</dt>
+                  <dd id="stage-fuel">Glucose toward fat</dd>
+                </div>
+                <div>
+                  <dt>Autophagy</dt>
+                  <dd id="stage-autophagy">Cannot be timed</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
 
-        <div class="habit-console reveal" id="weekly-checklist">
-          <div class="habit-console-heading">
-            <div>
-              <span class="mini-label">Private, stored only on this device</span>
-              <h3>Your weekly baseline</h3>
-              <p>Use this as a direction check, not a score of your worth.</p>
-            </div>
-            <div class="progress-ring" id="habit-progress" role="progressbar" aria-label="0 of 8 habits checked" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" style="--progress: 0deg">
-              <span><strong id="habit-count">0</strong><small>/ 8</small></span>
-            </div>
-          </div>
-          <form class="habit-grid" aria-label="Weekly health habits">
-            <label><input type="checkbox" data-habit="plants"><span><strong>Plants most meals</strong><small>Fruit, vegetables, beans, whole grains</small></span></label>
-            <label><input type="checkbox" data-habit="protein"><span><strong>Protein covered</strong><small>Enough food to support muscle and recovery</small></span></label>
-            <label><input type="checkbox" data-habit="cardio"><span><strong>Cardio target</strong><small>150+ moderate minutes this week</small></span></label>
-            <label><input type="checkbox" data-habit="strength"><span><strong>Strength twice</strong><small>All major muscle groups</small></span></label>
-            <label><input type="checkbox" data-habit="sleep"><span><strong>Sleep protected</strong><small>7–9 hours with a regular window</small></span></label>
-            <label><input type="checkbox" data-habit="drinks"><span><strong>Drinks intentional</strong><small>Water default; little or no alcohol</small></span></label>
-            <label><input type="checkbox" data-habit="oral"><span><strong>Oral care daily</strong><small>Brush twice and clean between teeth</small></span></label>
-            <label><input type="checkbox" data-habit="care"><span><strong>Care is current</strong><small>Medicines, vaccines, or due screening</small></span></label>
-          </form>
-          <button class="text-button" id="reset-habits" type="button">Reset checklist</button>
+        <div class="confidence-key reveal" aria-label="Evidence label key">
+          <span><i class="key-dot dot-solid"></i><strong>Well established:</strong> repeatedly observed human physiology</span>
+          <span><i class="key-dot dot-emerging"></i><strong>Emerging:</strong> limited or indirect human evidence</span>
+          <span><i class="key-dot dot-caution"></i><strong>Caution:</strong> risk rises and benefit is uncertain</span>
         </div>
+
+        <ol class="timeline-list">
+          <li class="timeline-item reveal">
+            <button class="timeline-jump" type="button" data-hour="2" aria-label="Show 2 hours on the timeline">
+              <span>0&ndash;4</span>
+              <small>hours</small>
+            </button>
+            <article class="timeline-card">
+              <div class="card-topline">
+              <span class="confidence confidence-solid">Well established</span>
+                <span>Fed state</span>
+              </div>
+              <h3>Digesting and storing</h3>
+              <p>Food is being broken down. Blood glucose and insulin rise, and your body mainly uses incoming energy. Extra glucose can be stored as glycogen in the liver and muscles.</p>
+              <ul class="signal-list">
+                <li><span>Primary fuel</span><strong>Meal-derived glucose and fat</strong></li>
+                <li><span>Ketones</span><strong>Low</strong></li>
+                <li><span>Autophagy</span><strong>Baseline; nutrient signals tend to suppress it</strong></li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <button class="timeline-jump" type="button" data-hour="8" aria-label="Show 8 hours on the timeline">
+              <span>4&ndash;12</span>
+              <small>hours</small>
+            </button>
+            <article class="timeline-card">
+              <div class="card-topline">
+                <span class="confidence confidence-solid">Well established</span>
+                <span>Post-absorptive state</span>
+              </div>
+              <h3>Using stored energy</h3>
+              <p>As the meal clears, insulin falls. The liver releases stored glycogen to keep blood glucose steady, while fat contributes more of your energy.</p>
+              <ul class="signal-list">
+                <li><span>Primary fuel</span><strong>Liver glycogen plus more fat</strong></li>
+                <li><span>Ketones</span><strong>Usually still low, beginning to rise</strong></li>
+                <li><span>How it feels</span><strong>Normal meal-time hunger may come in waves</strong></li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <button class="timeline-jump" type="button" data-hour="16" aria-label="Show 16 hours on the timeline">
+              <span>12&ndash;18</span>
+              <small>hours</small>
+            </button>
+            <article class="timeline-card">
+              <div class="card-topline">
+                <span class="confidence confidence-emerging">Approximate timing</span>
+                <span>Early metabolic switch</span>
+              </div>
+              <h3>Fat use becomes more noticeable</h3>
+              <p>Liver glycogen is lower and fat burning rises. The liver begins making more ketones, but the shift can happen earlier or later depending on the person and the previous meal.</p>
+              <ul class="signal-list">
+                <li><span>Primary shift</span><strong>Glucose toward fat and ketones</strong></li>
+                <li><span>Insulin</span><strong>Generally lower than after eating</strong></li>
+                <li><span>Autophagy</span><strong>No proven start time in humans</strong></li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <button class="timeline-jump" type="button" data-hour="21" aria-label="Show 21 hours on the timeline">
+              <span>18&ndash;24</span>
+              <small>hours</small>
+            </button>
+            <article class="timeline-card">
+              <div class="card-topline">
+                <span class="confidence confidence-emerging">Mixed evidence</span>
+                <span>Deeper fuel shift</span>
+              </div>
+              <h3>Ketone production is rising</h3>
+              <p>Fat release often accelerates and ketones become easier to detect. Nutrient-sensing pathways change, but a blood or gene marker does not prove whole-body autophagy.</p>
+              <div class="autophagy-note">
+                <span aria-hidden="true">A</span>
+                <p><strong>Autophagy note:</strong> A small human study found changes in autophagy-related gene expression with early time-restricted eating. It did not establish an hour when autophagy begins.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <button class="timeline-jump" type="button" data-hour="32" aria-label="Show 32 hours on the timeline">
+              <span>24&ndash;48</span>
+              <small>hours</small>
+            </button>
+            <article class="timeline-card">
+              <div class="card-topline">
+                <span class="confidence confidence-caution">Use caution</span>
+                <span>Prolonged fasting</span>
+              </div>
+              <h3>Ketosis deepens, uncertainty grows</h3>
+              <p>Liver glycogen is greatly reduced, ketones rise, and the body also makes glucose from glycerol, lactate, and some amino acids. Human evidence cannot tell us how much autophagy is happening in each organ.</p>
+              <ul class="signal-list">
+                <li><span>Primary fuel</span><strong>Fat, ketones, and newly made glucose</strong></li>
+                <li><span>Trade-off</span><strong>Possible lean-tissue loss begins to matter</strong></li>
+                <li><span>Safety</span><strong>Medication and hydration risks increase</strong></li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <button class="timeline-jump" type="button" data-hour="60" aria-label="Show 60 hours on the timeline">
+              <span>48&ndash;72</span>
+              <small>hours</small>
+            </button>
+            <article class="timeline-card">
+              <div class="card-topline">
+                <span class="confidence confidence-caution">Medical guidance</span>
+                <span>Multi-day fast</span>
+              </div>
+              <h3>Adaptation comes with real risk</h3>
+              <p>Ketones can supply a larger share of the brain's energy. At the same time, dizziness, low blood pressure, low blood sugar, dehydration, electrolyte problems, and muscle loss become more concerning.</p>
+              <div class="plain-warning">
+                <strong>Longer is not automatically better.</strong>
+                No high-quality human evidence shows that reaching 48 or 72 hours unlocks a unique autophagy benefit.
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <button class="timeline-jump" type="button" data-hour="96" aria-label="Show 96 hours on the timeline">
+              <span>72&ndash;120</span>
+              <small>hours</small>
+            </button>
+            <article class="timeline-card">
+              <div class="card-topline">
+                <span class="confidence confidence-caution">Supervision advised</span>
+                <span>Extended fast</span>
+              </div>
+              <h3>There is no secret finish line</h3>
+              <p>The body keeps conserving glucose and using fat and ketones, but it still needs protein, vitamins, minerals, fluid, and electrolytes. Potential harm grows while extra benefit remains unproven.</p>
+              <ul class="signal-list">
+                <li><span>Concern</span><strong>Electrolytes, blood pressure, and heart rhythm</strong></li>
+                <li><span>Body tissue</span><strong>Fat loss plus some lean-tissue loss</strong></li>
+                <li><span>Next step</span><strong>Refeeding needs care after a long fast</strong></li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <button class="timeline-jump" type="button" data-hour="120" aria-label="Show 120 hours and beyond on the timeline">
+              <span>120+</span>
+              <small>hours</small>
+            </button>
+            <article class="timeline-card timeline-card-danger">
+              <div class="card-topline">
+                <span class="confidence confidence-caution">High risk</span>
+                <span>Medical setting only</span>
+              </div>
+              <h3>Not a do-it-yourself health practice</h3>
+              <p>At this point, nutrient deficiencies, dangerous electrolyte shifts, heart rhythm problems, severe low blood pressure, and refeeding syndrome are serious concerns. This is not needed to practice everyday time-restricted eating.</p>
+              <a class="text-link" href="#safety">See who should not fast and when to stop <span aria-hidden="true">&rarr;</span></a>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="section eat-section" id="eat">
+    <section class="section autophagy-section" id="autophagy">
       <div class="container">
-        <header class="section-heading section-heading-light reveal">
-          <div>
+        <div class="autophagy-intro">
+          <div class="autophagy-art reveal" aria-hidden="true">
+            <svg viewBox="0 0 420 420">
+              <defs>
+                <linearGradient id="cellGradient" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="currentColor" stop-opacity=".2"></stop>
+                  <stop offset="1" stop-color="currentColor" stop-opacity=".04"></stop>
+                </linearGradient>
+              </defs>
+              <path class="blob" d="M210 42c73-6 150 41 168 111 19 74-20 158-89 199-72 42-171 24-218-44-46-66-31-163 25-219 30-30 70-44 114-47Z"></path>
+              <circle class="vesicle vesicle-one" cx="150" cy="145" r="38"></circle>
+              <circle class="vesicle vesicle-two" cx="277" cy="246" r="51"></circle>
+              <circle class="vesicle vesicle-three" cx="140" cy="280" r="25"></circle>
+              <path class="loop-arrow" d="M115 219c-1-55 42-102 97-105m90 53c27 48 10 109-37 137m-90 5c-30-10-54-34-66-63"></path>
+              <path class="arrow-head" d="m202 97 21 17-22 15M319 292l-27 2 8 25M100 258l8-27 23 15"></path>
+              <path class="debris" d="m135 137 11-10 13 8-3 16-17 2Zm116 94 22-9 16 17-8 22-24 1-13-17Zm-124 45 12-8 12 9-4 15-16 1Z"></path>
+            </svg>
+            <div class="art-caption">
+              <span>keep</span>
+              <span>repair</span>
+              <span>recycle</span>
+            </div>
+          </div>
+
+          <div class="autophagy-copy reveal">
             <span class="section-number">02</span>
-            <p class="eyebrow">Everyday food</p>
+            <p class="eyebrow">The key idea</p>
+            <h2>Autophagy is maintenance, not magic</h2>
+            <p class="large-copy">
+              Autophagy means "self-eating." It is the cell's recycling system:
+              damaged or unneeded parts are enclosed, broken down, and reused.
+            </p>
+            <p>
+              This process is always happening at some level. Low nutrient availability can
+              change the signals that regulate it. That link is strong in cells and animals,
+              but much harder to measure throughout a living human body.
+            </p>
           </div>
+        </div>
+
+        <div class="evidence-grid">
+          <article class="evidence-card reveal">
+            <span class="evidence-rank rank-high">Strong foundation</span>
+            <h3>What we know</h3>
+            <p>Cells use autophagy for quality control, and nutrient-sensing pathways help regulate it. Fasting strongly affects these pathways in laboratory and animal research.</p>
+          </article>
+          <article class="evidence-card reveal">
+            <span class="evidence-rank rank-mid">Promising, limited</span>
+            <h3>What human studies suggest</h3>
+              <p>A 2025 exploratory study found a possible change in blood immune cells. Another human study found no activation of measured muscle markers after 24 hours. Different tissues can give different answers.</p>
+          </article>
+          <article class="evidence-card reveal">
+            <span class="evidence-rank rank-low">Still unknown</span>
+            <h3>What a clock cannot tell you</h3>
+            <p>We do not know a universal start, peak, or ideal duration for human autophagy. Different organs may respond at different times, and more is not necessarily better.</p>
+          </article>
+        </div>
+
+        <div class="myth-panel reveal">
+          <div class="myth-heading">
+            <span>Common claim</span>
+            <h3>"Autophagy starts at exactly 18, 24, or 36 hours."</h3>
+          </div>
+          <div class="myth-verdict">
+            <span class="verdict-stamp">Not established</span>
+            <p>No clinical test has mapped a single whole-body switch in humans. Treat precise social-media timelines as estimates, not facts.</p>
+          </div>
+        </div>
+
+        <div class="translation-panel reveal">
           <div>
-            <h2>Build a default plate</h2>
-            <p>You do not need a perfect diet name. A Mediterranean- or DASH-style pattern works because its defaults are hard to misunderstand.</p>
+            <span class="mini-label">The useful takeaway</span>
+            <h3>You do not need a multi-day fast to make a healthy change.</h3>
           </div>
-        </header>
-
-        <div class="plate-layout">
-          <div class="plate-visual reveal" role="img" aria-label="A plate with half vegetables and fruit, one quarter protein, and one quarter whole-food carbohydrates">
-            <div class="plate">
-              <div class="plate-slice plate-plants"><span><strong>1/2</strong> plants</span></div>
-              <div class="plate-slice plate-protein"><span><strong>1/4</strong> protein</span></div>
-              <div class="plate-slice plate-carbs"><span><strong>1/4</strong> whole-food carbs</span></div>
-              <div class="plate-center">+</div>
-            </div>
-            <div class="plate-sides">
-              <span>Healthy fat</span>
-              <span>Water first</span>
-            </div>
-          </div>
-
-          <div class="plate-copy reveal">
-            <span class="mini-label">Use this most of the time</span>
-            <h3>Color + fiber + protein + enough energy</h3>
-            <p>Choose foods you can repeat, afford, and enjoy. Variety across the week matters more than forcing a different superfood into every meal.</p>
-            <dl class="target-grid">
-              <div><dt>Fiber</dt><dd><strong>~30 g</strong><span>per day is a practical target</span></dd></div>
-              <div><dt>Plants</dt><dd><strong>5+</strong><span>fruit and vegetable servings</span></dd></div>
-              <div><dt>Seafood</dt><dd><strong>2x</strong><span>weekly, favor low-mercury fish</span></dd></div>
-              <div><dt>Sodium</dt><dd><strong>&lt;2,300 mg</strong><span>unless your clinician says otherwise</span></dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <div class="food-lanes">
-          <article class="food-lane food-lane-go reveal">
-            <div class="lane-heading"><span>Eat often</span><strong>Make these easy</strong></div>
-            <ul class="food-chip-list">
-              <li>Leafy greens</li><li>Broccoli and cabbage</li><li>Tomatoes</li><li>Berries</li>
-              <li>Citrus</li><li>Beans and lentils</li><li>Oats and barley</li><li>Whole grains</li>
-              <li>Nuts and seeds</li><li>Extra-virgin olive oil</li><li>Plain yogurt or kefir</li>
-              <li>Eggs</li><li>Tofu or tempeh</li><li>Salmon and sardines</li>
-            </ul>
-          </article>
-          <article class="food-lane food-lane-build reveal">
-            <div class="lane-heading"><span>Choose to fit</span><strong>Context matters</strong></div>
-            <ul>
-              <li><strong>Protein:</strong> favor fish, poultry, eggs, soy, dairy, and legumes; keep unprocessed red meat modest</li>
-              <li><strong>Carbohydrate:</strong> potatoes, brown rice, quinoa, whole-grain bread, fruit, or beans</li>
-              <li><strong>Fat:</strong> olive oil, nuts, seeds, avocado, or fish more often than butter-heavy foods</li>
-              <li><strong>Hydration:</strong> water to thirst; needs change with heat, training, illness, and pregnancy</li>
-            </ul>
-          </article>
-          <article class="food-lane food-lane-limit reveal">
-            <div class="lane-heading"><span>Limit as defaults</span><strong>Frequency matters</strong></div>
-            <ul>
-              <li><strong>Processed meat:</strong> bacon, hot dogs, sausage, salami, pepperoni, jerky, ham, and deli meat</li>
-              <li><strong>Liquid sugar:</strong> soda, sweet tea, energy drinks, fruit drinks, and dessert-style coffee</li>
-              <li><strong>Engineered snacks:</strong> chips, candy, packaged pastries, and foods that make stopping unusually hard</li>
-              <li><strong>Alcohol:</strong> none gives the lowest alcohol-related cancer risk</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="example-strip reveal">
-          <article><span>Breakfast</span><p>Oats + berries + plain yogurt + walnuts</p></article>
-          <article><span>Lunch</span><p>Bean or chicken bowl + whole grain + vegetables</p></article>
-          <article><span>Dinner</span><p>Salmon or tofu + greens + potatoes + olive oil</p></article>
-          <article><span>Snack</span><p>Fruit + nuts, hummus, or plain dairy</p></article>
+          <p>Consistent overnight fasting, avoiding late-night eating, nutritious food, exercise, and sleep have clearer day-to-day value than chasing an unmeasurable autophagy target.</p>
         </div>
       </div>
     </section>
 
-    <section class="section shop-section" id="shop">
+    <section class="section outcomes-section" id="benefits">
       <div class="container">
         <header class="section-heading reveal">
           <div>
             <span class="section-number">03</span>
-            <p class="eyebrow">American grocery survival</p>
+            <p class="eyebrow">Potential benefits</p>
           </div>
           <div>
-            <h2>Read the shelf correctly</h2>
-            <p>Processing is not one thing. Freezing and canning can preserve healthy food; processed meat and sugar drinks deserve much more attention than a long but harmless ingredient name.</p>
+            <h2>Where the evidence lands</h2>
+            <p>Fasting is a schedule, not a cure. Results depend on the person, the eating window, food quality, and whether the plan is sustainable.</p>
           </div>
         </header>
 
-        <div class="filter-toolbar reveal" role="group" aria-label="Filter grocery guidance">
-          <button type="button" class="filter-button is-active" data-filter="all" aria-controls="decision-grid" aria-pressed="true">All</button>
-          <button type="button" class="filter-button" data-filter="keep" aria-controls="decision-grid" aria-pressed="false">Keep</button>
-          <button type="button" class="filter-button" data-filter="compare" aria-controls="decision-grid" aria-pressed="false">Compare</button>
-          <button type="button" class="filter-button" data-filter="limit" aria-controls="decision-grid" aria-pressed="false">Limit</button>
-          <button type="button" class="filter-button" data-filter="uncertain" aria-controls="decision-grid" aria-pressed="false">Uncertain</button>
-        </div>
-        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+        <div class="outcome-grid">
+          <article class="outcome-card reveal">
+            <span class="outcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 17c4-8 8-8 16-10M7 8c0 5 3 9 8 10"></path></svg>
+            </span>
+            <div>
+              <span class="confidence confidence-solid">Good evidence</span>
+              <h3>Weight and body fat</h3>
+              <p>Some people lose modest weight because a shorter eating window makes it easier to eat less. On average, results are often similar to regular calorie restriction.</p>
+            </div>
+          </article>
 
-        <div class="decision-grid" id="decision-grid">
-          <article class="decision-card reveal" data-topic="keep">
-            <div class="decision-top"><span class="decision-state state-keep">Keep</span><span>Frozen food</span></div>
-            <h3>Plain frozen produce is excellent.</h3>
-            <p>Vegetables and fruit can match or beat fresh produce stored for days. Watch sauces, added sugar, and sodium, not the freezer.</p>
-            <small>Examples: frozen berries, broccoli, spinach, peas, fish</small>
+          <article class="outcome-card reveal">
+            <span class="outcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M7 7.5A5 5 0 0 1 12 5c2.8 0 5 1.6 5 3.5S14.8 12 12 12s-5 1.6-5 3.5S9.2 19 12 19a5 5 0 0 0 5-2.5"></path></svg>
+            </span>
+            <div>
+              <span class="confidence confidence-emerging">Varies by person</span>
+              <h3>Blood sugar and insulin</h3>
+              <p>Fasting can improve glucose control or fasting-insulin markers for some people. Direct tests of insulin sensitivity are mixed, and results are often similar to regular calorie restriction.</p>
+            </div>
           </article>
-          <article class="decision-card reveal" data-topic="keep">
-            <div class="decision-top"><span class="decision-state state-keep">Keep</span><span>Canned food</span></div>
-            <h3>Cans can make a healthy diet easier.</h3>
-            <p>Choose no-salt-added beans and vegetables, fruit in water or juice, and low-mercury fish. Drain and rinse when useful.</p>
-            <small>Avoid swollen, leaking, badly rusted, or seam-dented cans</small>
+
+          <article class="outcome-card reveal">
+            <span class="outcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.8l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
+            </span>
+            <div>
+              <span class="confidence confidence-emerging">Modest changes</span>
+              <h3>Heart-health markers</h3>
+              <p>Blood pressure and triglycerides may improve, often alongside weight loss. Fasting has not been proven to prevent heart attacks or replace standard treatment.</p>
+            </div>
           </article>
-          <article class="decision-card reveal" data-topic="limit">
-            <div class="decision-top"><span class="decision-state state-limit">Limit</span><span>Processed meat</span></div>
-            <h3>"Uncured" is still processed.</h3>
-            <p>Celery powder can supply nitrate or nitrite. Organic bacon, deli turkey, jerky, and salami do not become prevention foods.</p>
-            <small>Swap in fresh poultry, fish, eggs, hummus, beans, or leftovers</small>
-          </article>
-          <article class="decision-card reveal" data-topic="limit">
-            <div class="decision-top"><span class="decision-state state-limit">Treat</span><span>Ice cream</span></div>
-            <h3>The main issue is not the gum.</h3>
-            <p>Ice cream is easy to overeat and often high in added sugar, saturated fat, and calories. Carrageenan or gums are not proven human carcinogens.</p>
-            <small>Enjoy dessert intentionally; do not market it to yourself as health food</small>
-          </article>
-          <article class="decision-card reveal" data-topic="uncertain">
-            <div class="decision-top"><span class="decision-state state-uncertain">Early evidence</span><span>Emulsifiers</span></div>
-            <h3>Worth watching, not fearing.</h3>
-            <p>Some additives alter microbiome measures in early studies, but human disease and cancer effects are not established.</p>
-            <small>Reducing packaged snack foods lowers exposure without obsessing over one ingredient</small>
-          </article>
-          <article class="decision-card reveal" data-topic="uncertain">
-            <div class="decision-top"><span class="decision-state state-uncertain">Context</span><span>Sweeteners</span></div>
-            <h3>Water remains the best default.</h3>
-            <p>Diet drinks do hydrate and may reduce sugar and calories when replacing sugary drinks. Long-term weight benefits remain uncertain.</p>
-            <small>Unsweetened tea, coffee, sparkling water, and plain water are simpler</small>
-          </article>
-          <article class="decision-card reveal" data-topic="compare">
-            <div class="decision-top"><span class="decision-state state-compare">Compare</span><span>Eggs</span></div>
-            <h3>Labels describe production, not health outcomes.</h3>
-            <p>USDA-verified cage-free means indoor movement; free-range adds outdoor access without guaranteeing time outside. "Pasture-raised" has no single federal stocking standard.</p>
-            <small>For nutrition, an omega-3 amount on the label is more meaningful</small>
-          </article>
-          <article class="decision-card reveal" data-topic="compare">
-            <div class="decision-top"><span class="decision-state state-compare">Compare</span><span>Organic produce</span></div>
-            <h3>More plants beats a premium label.</h3>
-            <p>Organic diets can lower exposure to some pesticides, but organic farms also use approved pesticides. A clinical or cancer-prevention advantage is unproven.</p>
-            <small>Rinse all produce under running water; skip soap and produce wash</small>
-          </article>
-          <article class="decision-card reveal" data-topic="compare">
-            <div class="decision-top"><span class="decision-state state-compare">Compare</span><span>Grass-fed beef</span></div>
-            <h3>Amount matters more than the feed claim.</h3>
-            <p>Grass-fed beef can contain more omega-3, but far less than oily fish. If you eat red meat, a practical upper range is about 12-18 oz (350-500 g) cooked per week.</p>
-            <small>Grass-fed does not automatically mean organic, local, or humane</small>
-          </article>
-          <article class="decision-card reveal" data-topic="compare">
-            <div class="decision-top"><span class="decision-state state-compare">Compare</span><span>Wild vs farmed</span></div>
-            <h3>Species matters more.</h3>
-            <p>Farmed Atlantic salmon is still nutrient-rich and low in mercury. Wild is not automatically safer or healthier.</p>
-            <small>Good choices: salmon, sardines, trout, herring, shrimp, cod, canned light tuna</small>
-          </article>
-          <article class="decision-card reveal" data-topic="limit">
-            <div class="decision-top"><span class="decision-state state-limit">Avoid</span><span>Raw milk</span></div>
-            <h3>Pasteurization is a prevention tool.</h3>
-            <p>Raw milk can carry Salmonella, E. coli, Campylobacter, and Listeria. Pasteurization does not meaningfully erase its nutrition.</p>
-            <small>Pregnant people, children, older adults, and immunocompromised people face higher risk</small>
-          </article>
-          <article class="decision-card reveal" data-topic="keep">
-            <div class="decision-top"><span class="decision-state state-keep">Keep</span><span>Simple processing</span></div>
-            <h3>Processing can improve safety.</h3>
-            <p>Pasteurizing, freezing, fermenting, milling, and canning can be useful. Highly processed foods vary; a category or long ingredient list alone does not establish harm.</p>
-            <small>Judge the whole food: nutrients, fiber, sodium, sugar, portion, and role</small>
+
+          <article class="outcome-card outcome-card-caution reveal">
+            <span class="outcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2"></path></svg>
+            </span>
+            <div>
+              <span class="confidence confidence-caution">Not proven in humans</span>
+              <h3>Longevity, cancer and dementia</h3>
+              <p>Animal findings are interesting, but fasting has not been shown to extend human life, prevent dementia, or shrink an established human tumor by itself.</p>
+            </div>
           </article>
         </div>
 
-        <div class="label-reader reveal">
-          <div class="label-card" role="group" aria-label="Example nutrition label priorities">
-            <div class="label-title">Nutrition facts <span>scan order</span></div>
-            <ol>
-              <li><span>01</span><div><strong>Serving size</strong><small>How much will you actually eat?</small></div></li>
-              <li><span>02</span><div><strong>Fiber</strong><small>Aim for at least 3 g in grain-based staples</small></div></li>
-              <li><span>03</span><div><strong>Added sugar</strong><small>The 50 g Daily Value is a ceiling reference, not a target</small></div></li>
-              <li><span>04</span><div><strong>Sodium</strong><small>5% DV is low; 20% DV is high per serving</small></div></li>
-              <li><span>05</span><div><strong>Saturated fat</strong><small>Compare foods serving for serving</small></div></li>
-            </ol>
-          </div>
-          <div class="label-examples">
-            <span class="mini-label">Concrete examples</span>
-            <h3>The front sells. The back tells.</h3>
-            <ul>
-              <li><strong>Cereal:</strong> whole grain first, 3+ g fiber, and roughly 6 g or less added sugar is a useful heuristic.</li>
-              <li><strong>Frozen meal:</strong> include vegetables and protein; 500–600 mg sodium is easier to fit than a meal near half the daily limit.</li>
-              <li><strong>Sauce:</strong> 300 mg sodium per tablespoon becomes 1,200 mg at four tablespoons.</li>
-              <li><strong>Ice cream:</strong> 20 g added sugar and 10 g saturated fat makes it dessert, regardless of a "natural" front label.</li>
-            </ul>
-          </div>
-        </div>
+        <p class="outcome-footnote reveal"><strong>Context matters:</strong> A fasting plan can also cause headaches, irritability, overeating, poor sleep, or loss of lean mass. A method is only useful if it improves the overall pattern.</p>
       </div>
     </section>
 
-    <section class="section kitchen-section" id="kitchen">
+    <section class="section claims-section" id="claims">
       <div class="container">
-        <header class="section-heading section-heading-light reveal">
+        <header class="section-heading claims-heading reveal">
           <div>
             <span class="section-number">04</span>
-            <p class="eyebrow">A lower-exposure kitchen</p>
+            <p class="eyebrow">Claims under the microscope</p>
           </div>
           <div>
-            <h2>Reduce contact without panic</h2>
-            <p>Migration tends to rise with heat, time, wear, and fatty food. Acid matters more for some metals and glazes. Detectable exposure is not automatically a harmful dose.</p>
+            <h2>Tumors and insulin: what human studies show</h2>
+            <p>Personal stories can be real and still leave the cause uncertain. Controlled human outcomes matter more than a mechanism, a blood marker, or a before-and-after post.</p>
           </div>
         </header>
 
-        <div class="kitchen-rules reveal">
-          <article class="rule-main">
-            <span class="rule-number">01</span>
-            <div><h3>Use glass or ceramic as a simple reheating default.</h3><p>Microwave-safe food-contact plastic may be used as directed. Do not heat foam, takeout tubs, damaged containers, or unknown plastic unless labeled for that use.</p></div>
+        <div class="claim-verdict-grid">
+          <article class="claim-verdict claim-verdict-cancer reveal">
+            <div class="claim-verdict-top">
+              <span class="claim-topic">Cancer and tumors</span>
+              <span class="claim-status claim-status-red">Not established</span>
+            </div>
+            <h3>Human evidence has not shown that fasting alone shrinks an existing tumor.</h3>
+            <p>The response reports cited here tested fasting or a calorie-containing fasting-mimicking diet (FMD) alongside standard cancer treatment. They cannot show that the diet caused the response. Fasting is not a cancer treatment.</p>
+            <dl class="claim-numbers">
+              <div>
+                <dt>DIRECT trial</dt>
+                <dd><strong>10.8% vs 12.7%</strong> had no remaining invasive cancer at surgery with FMD versus a regular diet; no benefit. Some secondary scans favored FMD, but the finding remains uncertain.</dd>
+              </div>
+              <div>
+                <dt>2025 review</dt>
+                <dd><strong>9 studies, 354 people</strong>: no treatment or chemotherapy-side-effect benefit was demonstrated, and the evidence was too limited for firm conclusions.</dd>
+              </div>
+            </dl>
+            <a class="claim-source-link" href="https://pubmed.ncbi.nlm.nih.gov/40970988/" target="_blank" rel="noreferrer">Read the cancer-treatment review</a>
           </article>
-          <article><span>02</span><p>Let oily or acidic food cool before putting it into plastic not designed for hot filling.</p></article>
-          <article><span>03</span><p>Replace cracked, warped, heavily scored plastic and badly peeling or delaminating coatings.</p></article>
-          <article><span>04</span><p>Transfer takeout before reheating. Do not store food long-term in grease-resistant wrappers.</p></article>
-        </div>
 
-        <div class="material-grid">
-          <article class="material-card material-card-best reveal">
-            <span class="material-status">Strong defaults</span>
-            <h3>Glass + stainless</h3>
-            <p>Reliable for storage, reheating, and most cooking. Stainless can release more nickel during long acidic cooks, which matters most to people with nickel sensitivity.</p>
-          </article>
-          <article class="material-card material-card-best reveal">
-            <span class="material-status">Strong defaults</span>
-            <h3>Cast iron + enamel</h3>
-            <p>Durable and useful. Cast iron adds variable iron to food; people with iron-overload disorders should limit long acidic cooking and ask their clinician.</p>
-          </article>
-          <article class="material-card material-card-manage reveal">
-            <span class="material-status">Use correctly</span>
-            <h3>PTFE nonstick</h3>
-            <p>Normal controlled use has not been shown to cause cancer. Never preheat empty, never broil, ventilate, and stay below the maker's limit, commonly 500&deg;F / 260&deg;C.</p>
-          </article>
-          <article class="material-card material-card-manage reveal">
-            <span class="material-status">Use correctly</span>
-            <h3>Plastic</h3>
-            <p>Best for cool storage. Use only food-contact products as intended, avoid heating unknown or damaged plastic, and replace worn pieces gradually.</p>
-          </article>
-          <article class="material-card material-card-context reveal">
-            <span class="material-status">Context</span>
-            <h3>Cans + BPA-free</h3>
-            <p>Canned foods can raise bisphenol exposure. FDA permits certain BPA uses, while the health significance of typical exposure remains under study. Nutritious cans remain reasonable.</p>
-          </article>
-          <article class="material-card material-card-context reveal">
-            <span class="material-status">Context</span>
-            <h3>Aluminum + silicone</h3>
-            <p>Use reputable food-grade products. Do not store tomato, citrus, or very salty food in bare aluminum. Respect silicone temperature limits and replace degraded pieces.</p>
-          </article>
-          <article class="material-card material-card-avoid reveal">
-            <span class="material-status">Avoid</span>
-            <h3>Questionable glazes</h3>
-            <p>Avoid pottery labeled decorative or not food-safe, damaged glazes, and pieces whose maker cannot confirm lead compliance. Antique or traditional pieces may warrant testing.</p>
-          </article>
-          <article class="material-card material-card-uncertain reveal">
-            <span class="material-status">Evidence developing</span>
-            <h3>Microplastics</h3>
-            <p>Microplastics are measurable in food and human samples, but whether typical household exposure causes disease, including cancer, remains uncertain.</p>
+          <article class="claim-verdict claim-verdict-insulin reveal">
+            <div class="claim-verdict-top">
+              <span class="claim-topic">Glucose and insulin</span>
+              <span class="claim-status claim-status-amber">May improve</span>
+            </div>
+            <h3>Better glucose control is possible. A permanent "reset" is not proven.</h3>
+            <p>Time-restricted eating can modestly lower fasting glucose, but effects on longer-term blood sugar (HbA1c) and directly measured insulin sensitivity are inconsistent. Weight loss, calorie intake, meal timing, exercise, and liver fat can all affect the result.</p>
+            <dl class="claim-numbers">
+              <div>
+                <dt>2026 meta-analysis</dt>
+                <dd><strong>10 trials, 599 people</strong>: versus control diets, fasting glucose fell by about 0.30 mmol/L and weight by 1.6 kg; HbA1c did not clearly improve.</dd>
+              </div>
+              <div>
+                <dt>DIREM trial</dt>
+                <dd><strong>30.0% vs 22.5%</strong> remission with or without 16:8 eating added to the same diet; the difference could have been due to chance.</dd>
+              </div>
+            </dl>
+            <a class="claim-source-link" href="https://pubmed.ncbi.nlm.nih.gov/42507108/" target="_blank" rel="noreferrer">Read the diabetes meta-analysis</a>
           </article>
         </div>
 
-        <div class="kitchen-verdict reveal">
-          <div><span class="verdict-temp">500&deg;F</span><small>common upper limit for nonstick</small></div>
-          <p><strong>PTFE is not the same as PFOA.</strong> Severe overheating can create hazardous fumes. Ordinary low- or medium-heat cooking with an intact pan is a different exposure.</p>
+        <div class="signal-board reveal" aria-label="Strength of evidence for cancer and insulin claims">
+          <article>
+            <span class="signal-board-kicker">Cancer evidence</span>
+            <h3>Promising lab rationale, uncertain clinical benefit</h3>
+            <ul>
+              <li><span class="signal-level signal-high">Preclinical</span><p>Cells and selected mouse tumors respond to nutrient stress.</p></li>
+              <li><span class="signal-level signal-mid">Early</span><p>Small human studies show that the diets are possible and can change glucose, growth signals such as IGF-1, or immune markers.</p></li>
+              <li><span class="signal-level signal-mixed">Mixed</span><p>A few small adjunct trials report better response measures; the best trials are not consistently positive.</p></li>
+              <li><span class="signal-level signal-low">Unproven</span><p>No human trial has established fasting or FMD as a stand-alone treatment or shown a survival benefit caused by it.</p></li>
+            </ul>
+          </article>
+          <article>
+            <span class="signal-board-kicker">Metabolic evidence</span>
+            <h3>Useful option, not a unique cure</h3>
+            <ul>
+              <li><span class="signal-level signal-high">Supported</span><p>Some fasting plans reduce weight, fasting glucose, and longer-term blood sugar (HbA1c) versus no structured diet.</p></li>
+              <li><span class="signal-level signal-mid">Modest</span><p>Benefits are usually similar to continuous calorie restriction when calories and weight loss are comparable.</p></li>
+              <li><span class="signal-level signal-mixed">Mixed</span><p>In one small three-week clamp trial, glucose improved but liver and muscle insulin sensitivity did not.</p></li>
+              <li><span class="signal-level signal-low">Not a cure</span><p>Type 2 diabetes can enter remission, but relapse remains possible and monitoring continues.</p></li>
+            </ul>
+          </article>
         </div>
+
+        <div class="anecdote-audit reveal">
+          <div class="anecdote-audit-heading">
+            <span class="mini-label">How to check a dramatic story</span>
+            <h3>"After fasting" does not automatically mean "because of fasting."</h3>
+          </div>
+          <ol>
+            <li><span>01</span><p><strong>What else changed?</strong> Standard cancer treatment, medicines, weight, exercise, and diet can explain the result.</p></li>
+            <li><span>02</span><p><strong>What was measured?</strong> Look for the accepted measure for that cancer, such as repeat imaging, biopsy, or surgical pathology. Glucose, ketones, or one marker change cannot prove shrinkage.</p></li>
+            <li><span>03</span><p><strong>Where is the denominator?</strong> Exceptional responders are shared; people who had no benefit are less visible.</p></li>
+            <li><span>04</span><p><strong>Was there a comparison?</strong> Without a similar non-fasting group, causation and added benefit cannot be separated.</p></li>
+          </ol>
+        </div>
+
+        <aside class="autophagy-cancer-note reveal">
+          <span class="autophagy-cancer-mark" aria-hidden="true">A</span>
+          <div>
+            <span class="mini-label">Important autophagy correction</span>
+            <h3>Autophagy can suppress early damage or help an established tumor survive.</h3>
+            <p>Cellular recycling does not selectively "eat cancer." In lab and animal models, it can limit tumor formation in some settings, while established cancers can use it to survive metabolic stress and treatment. This does not show that fasting-induced autophagy prevents or treats cancer in people.</p>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="section train-section" id="train">
+    <section class="section methods-section" id="methods">
       <div class="container">
         <header class="section-heading reveal">
           <div>
             <span class="section-number">05</span>
-            <p class="eyebrow">Capacity and recovery</p>
+            <p class="eyebrow">Popular approaches</p>
           </div>
           <div>
-            <h2>Train for the life you want to keep</h2>
-            <p>Cardio protects the heart and metabolic system. Strength preserves muscle, bone, function, and independence. Both belong in prevention.</p>
+            <h2>Choose the least extreme plan that works</h2>
+            <p>There is no single best schedule. Start gently, keep meals nutritious, and judge the plan by how you feel and function.</p>
           </div>
         </header>
 
-        <div class="training-dashboard">
-          <article class="training-metric training-metric-main reveal">
-            <span class="metric-label">Aerobic target</span>
-            <strong>150–300</strong>
-            <p>moderate minutes per week</p>
-            <small>or 75–150 vigorous minutes</small>
+        <div class="methods-grid">
+          <article class="method-card method-featured reveal">
+            <div class="method-top">
+              <span class="method-clock">12:12</span>
+              <span class="method-tag">Best first step</span>
+            </div>
+            <h3>Twelve-hour overnight fast</h3>
+            <p>Finish dinner at 7 pm and eat breakfast at 7 am. This mainly removes late-night eating and is often the easiest place to begin.</p>
+            <span class="difficulty"><i style="--level: 1"></i>Gentle</span>
           </article>
-          <article class="training-metric reveal">
-            <span class="metric-label">Strength</span>
-            <strong>2+</strong>
-            <p>nonconsecutive days</p>
-            <small>all major muscle groups</small>
+
+          <article class="method-card reveal">
+            <div class="method-top">
+              <span class="method-clock">14:10</span>
+              <span class="method-tag">Balanced</span>
+            </div>
+            <h3>Fourteen-hour fast</h3>
+            <p>For example, eat between 8 am and 6 pm. It creates a longer overnight break without skipping most of the day.</p>
+            <span class="difficulty"><i style="--level: 2"></i>Moderate</span>
           </article>
-          <article class="training-metric reveal">
-            <span class="metric-label">Steps</span>
-            <strong>7k+</strong>
-            <p>a practical direction</p>
-            <small>not a magic or official threshold</small>
+
+          <article class="method-card reveal">
+            <div class="method-top">
+              <span class="method-clock">16:8</span>
+              <span class="method-tag">Most popular</span>
+            </div>
+            <h3>Sixteen-hour fast</h3>
+            <p>Eat within eight hours. Earlier windows may fit the body clock better than eating late, but the schedule must fit real life.</p>
+            <span class="difficulty"><i style="--level: 3"></i>Moderate</span>
           </article>
-          <article class="training-metric reveal">
-            <span class="metric-label">Sitting</span>
-            <strong>30–60</strong>
-            <p>minutes, then move</p>
-            <small>2–5 minutes is a useful tactic</small>
+
+          <article class="method-card reveal">
+            <div class="method-top">
+              <span class="method-clock">5:2</span>
+              <span class="method-tag">Weekly pattern</span>
+            </div>
+            <h3>Two low-calorie days</h3>
+            <p>Eat normally five days a week and reduce calories sharply on two non-consecutive days. This is calorie restriction, not a zero-calorie fast.</p>
+            <span class="difficulty"><i style="--level: 3"></i>More planning</span>
+          </article>
+
+          <article class="method-card reveal">
+            <div class="method-top">
+              <span class="method-clock">ADF</span>
+              <span class="method-tag">Harder to sustain</span>
+            </div>
+            <h3>Alternate-day fasting</h3>
+            <p>Alternate normal days with fasting or very-low-calorie days. It can reduce weight, but hunger and social disruption make adherence harder.</p>
+            <span class="difficulty"><i style="--level: 4"></i>Demanding</span>
+          </article>
+
+          <article class="method-card method-caution reveal">
+            <div class="method-top">
+              <span class="method-clock">24 h+</span>
+              <span class="method-tag">Not for beginners</span>
+            </div>
+            <h3>Prolonged fasting</h3>
+            <p>A full day or longer raises medication, hydration, electrolyte, and glucose-management concerns. Refeeding becomes relevant after several days with little or no food, especially when other risk factors are present.</p>
+            <span class="difficulty"><i style="--level: 5"></i>Medical guidance</span>
           </article>
         </div>
 
-        <div class="week-plan reveal">
-          <div class="week-plan-heading">
-            <span class="mini-label">Example, not a prescription</span>
-            <h3>A repeatable week</h3>
-          </div>
-          <div class="week-days">
-            <article><span>Mon</span><strong>Full-body strength</strong><small>45 min + easy walk</small></article>
-            <article><span>Tue</span><strong>Zone 2 cardio</strong><small>30–45 min</small></article>
-            <article><span>Wed</span><strong>Walk + mobility</strong><small>Break up sitting</small></article>
-            <article><span>Thu</span><strong>Full-body strength</strong><small>Progress gradually</small></article>
-            <article><span>Fri</span><strong>Cardio</strong><small>Intervals or steady work</small></article>
-            <article><span>Sat</span><strong>Long easy activity</strong><small>Hike, sport, bike, walk</small></article>
-            <article><span>Sun</span><strong>Recover</strong><small>Light movement and prep</small></article>
-          </div>
-        </div>
-
-        <div class="recovery-grid">
-          <article class="recovery-card reveal">
-            <span class="recovery-icon" aria-hidden="true">Zz</span>
-            <h3>Sleep 7–9 hours</h3>
-            <p>Keep wake time reasonably stable, dim light near bedtime, and make the room cool, dark, and quiet.</p>
-          </article>
-          <article class="recovery-card reveal">
-            <span class="recovery-icon" aria-hidden="true">O2</span>
-            <h3>Do not normalize apnea signs</h3>
-            <p>Loud snoring, witnessed pauses, choking, morning headaches, resistant hypertension, and drowsy driving deserve evaluation.</p>
-          </article>
-          <article class="recovery-card reveal">
-            <span class="recovery-icon" aria-hidden="true">P</span>
-            <h3>Eat enough protein</h3>
-            <p>Active adults often use 1.2–1.6 g/kg/day. Spread useful amounts across meals; individual needs change with age, goals, and kidney health.</p>
-          </article>
-          <article class="recovery-card reveal">
-            <span class="recovery-icon" aria-hidden="true">+</span>
-            <h3>Protect connection</h3>
-            <p>Regular contact, shared meals, meaningful roles, and asking for help are health behaviors, not soft extras.</p>
-          </article>
+        <div class="method-rule reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"></path></svg>
+          <p><strong>A practical rule:</strong> If a shorter window gives you the same consistency and health results, there is no evidence-based reason to make it longer.</p>
         </div>
       </div>
     </section>
 
-    <section class="section supplement-section" id="supplements">
-      <div class="container">
-        <header class="section-heading section-heading-light reveal">
-          <div>
-            <span class="section-number">06</span>
-            <p class="eyebrow">Supplements</p>
-          </div>
-          <div>
-            <h2>Use a scalpel, not a stack</h2>
-            <p>A supplement should solve a defined problem. It should not substitute for food, training, sleep, treatment, or screening.</p>
-          </div>
-        </header>
-
-        <div class="supplement-hero reveal">
-          <div>
-            <span class="supplement-grade">A</span>
-            <span class="mini-label">Strong for the stated use</span>
-            <h3>Creatine monohydrate</h3>
-            <p>For healthy adults doing resistance or high-intensity training, 3–5 g daily can improve strength, training capacity, and lean-mass gains. Loading is optional.</p>
-          </div>
-          <ul>
-            <li><strong>Choose:</strong> plain creatine monohydrate</li>
-            <li><strong>Expect:</strong> some water-weight gain</li>
-            <li><strong>Know:</strong> cognition evidence is still mixed</li>
-            <li><strong>Ask first:</strong> kidney disease or pregnancy</li>
-          </ul>
-        </div>
-
-        <div class="supplement-columns">
-          <article class="supplement-column reveal">
-            <div class="supplement-column-heading"><span class="column-dot dot-useful"></span><div><strong>Often useful</strong><small>when the need is real</small></div></div>
-            <ul>
-              <li><strong>Psyllium</strong><span>Start with 3–5 g and increase gradually; take each dose with at least 8 oz / 240 mL water and follow medicine-spacing directions</span></li>
-              <li><strong>Protein powder</strong><span>A convenience when food does not meet training or nutrition needs</span></li>
-              <li><strong>Vitamin B12</strong><span>Essential for vegans and specific deficiency or absorption risks</span></li>
-            </ul>
-          </article>
-          <article class="supplement-column reveal">
-            <div class="supplement-column-heading"><span class="column-dot dot-conditional"></span><div><strong>Conditional</strong><small>person, diet, or lab dependent</small></div></div>
-            <ul>
-              <li><strong>Omega-3</strong><span>Prefer two fish servings weekly; consider algae or fish oil if intake is absent</span></li>
-              <li><strong>Vitamin D</strong><span>Treat deficiency or inadequate intake; more is not better when replete</span></li>
-              <li><strong>Iron, calcium, magnesium</strong><span>Fill a demonstrated gap; avoid blind megadosing</span></li>
-              <li><strong>Probiotics</strong><span>Evidence depends on the exact strain and condition</span></li>
-            </ul>
-          </article>
-          <article class="supplement-column reveal">
-            <div class="supplement-column-heading"><span class="column-dot dot-skip"></span><div><strong>Usually skip</strong><small>marketing ahead of outcomes</small></div></div>
-            <ul>
-              <li><strong>Longevity stacks</strong><span>NMN, NR, resveratrol, fisetin, and similar products have not extended human life</span></li>
-              <li><strong>Detox products</strong><span>No supplement cleanses the body or prevents cancer</span></li>
-              <li><strong>Megadose antioxidants</strong><span>High-dose beta-carotene supplements raise lung-cancer risk in smokers or people with asbestos exposure; vitamin E pills do not prevent cancer</span></li>
-              <li><strong>Proprietary blends</strong><span>Hidden doses make benefit and interaction risk harder to judge</span></li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="quality-note reveal">
-          <div class="quality-seals" aria-hidden="true"><span>USP</span><span>NSF</span></div>
-          <p><strong>Buy verification, not promises.</strong> Genuine USP Verified or NSF Certified marks help verify identity, dose, contaminants, and manufacturing. They do not prove benefit, personal safety, or freedom from interactions.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section prevent-section" id="prevent">
+    <section class="section breaks-section" id="breaks">
       <div class="container">
         <header class="section-heading reveal">
           <div>
-            <span class="section-number">07</span>
-            <p class="eyebrow">Prevention beyond food</p>
+            <span class="section-number">06</span>
+            <p class="eyebrow">What breaks a fast?</p>
           </div>
           <div>
-            <h2>Do not leave medicine out of health</h2>
-            <p>A healthy lifestyle and appropriate medical care are partners. Screening, vaccination, and treatment can prevent outcomes that supplements cannot.</p>
+            <h2>Start with your reason for fasting</h2>
+            <p>A fasting window for meal timing is not the same as a blood test, medical procedure, religious fast, or research protocol.</p>
           </div>
         </header>
 
-        <div class="prevention-bands">
-          <article class="prevention-band prevention-band-red reveal">
-            <span class="band-label">Avoid</span>
-            <div><h3>Combustible tobacco and secondhand smoke</h3><p>If you smoke, counseling plus varenicline, combination nicotine replacement, or bupropion improves quitting success. Call 1-800-QUIT-NOW.</p></div>
+        <div class="breaks-grid">
+          <article class="break-card break-no reveal">
+            <div class="break-heading">
+              <span class="break-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"></path></svg>
+              </span>
+              <div>
+                <span class="mini-label">Calorie-free fast</span>
+                <h3>Usually compatible</h3>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Plain water</strong><span>The clearest choice</span></li>
+              <li><strong>Unsweetened tea</strong><span>No milk, honey, or sugar</span></li>
+              <li><strong>Black coffee</strong><span>May worsen jitters or reflux</span></li>
+              <li><strong>Prescribed medicine</strong><span>Take it exactly as directed</span></li>
+            </ul>
           </article>
-          <article class="prevention-band prevention-band-amber reveal">
-            <span class="band-label">Minimize</span>
-            <div><h3>Alcohol</h3><p>For cancer prevention, none is lowest risk. If you drink, reducing both drinking days and drinks per occasion lowers exposure.</p></div>
+
+          <article class="break-card break-yes reveal">
+            <div class="break-heading">
+              <span class="break-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+              </span>
+              <div>
+                <span class="mini-label">Strict fast</span>
+                <h3>Provides calories</h3>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Sugar, honey, cream, or milk</strong><span>Even a small amount has energy</span></li>
+              <li><strong>Juice, soda, or alcohol</strong><span>Calories and a metabolic response</span></li>
+              <li><strong>Broth and meal drinks</strong><span>Protein or carbohydrate may be present</span></li>
+              <li><strong>Gummies, oils, and amino acids</strong><span>Many supplements contain calories</span></li>
+            </ul>
           </article>
-          <article class="prevention-band prevention-band-green reveal">
-            <span class="band-label">Do</span>
-            <div><h3>HPV and hepatitis B vaccination</h3><p>These vaccines prevent infections that can lead to cervical, anal, penile, throat, and liver cancers. Follow the current CDC schedule.</p></div>
-          </article>
-          <article class="prevention-band prevention-band-blue reveal">
-            <span class="band-label">Check</span>
-            <div><h3>Blood pressure, lipids, and glucose</h3><p>Confirm elevated blood pressure outside the clinic. Use overall cardiovascular risk, not one number, to guide treatment decisions.</p></div>
+
+          <article class="break-card break-maybe reveal">
+            <div class="break-heading">
+              <span class="break-symbol" aria-hidden="true">?</span>
+              <div>
+                <span class="mini-label">Goal-dependent</span>
+                <h3>Not a simple yes or no</h3>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Zero-calorie sweeteners</strong><span>May fit a weight-focused plan; human effects vary</span></li>
+              <li><strong>Electrolyte products</strong><span>Check for sugar and follow medical advice</span></li>
+              <li><strong>Vitamins and minerals</strong><span>Some upset an empty stomach or absorb better with food</span></li>
+              <li><strong>Autophagy claims</strong><span>No drink has a proven "does not break autophagy" guarantee</span></li>
+            </ul>
           </article>
         </div>
 
-        <div class="protection-grid">
-          <article class="protection-card reveal"><span>UV</span><h3>Sun</h3><p>Use shade, clothing, sunglasses, and broad-spectrum SPF 30+ when UV exposure is meaningful. Never use tanning beds.</p></article>
-          <article class="protection-card reveal"><span>Rn</span><h3>Radon</h3><p>Test every home. EPA recommends mitigation at 4 pCi/L or higher and consideration between 2 and 4.</p></article>
-          <article class="protection-card reveal"><span>AQ</span><h3>Air</h3><p>Use AirNow during smoke or pollution events. Improve filtration and use a well-fitted N95 when exposure is high.</p></article>
-          <article class="protection-card reveal"><span>OH</span><h3>Oral health</h3><p>Brush twice with fluoride toothpaste and clean between teeth daily. Evaluate persistent sores, bleeding, pain, or lumps.</p></article>
+        <div class="medical-fast-note reveal">
+          <span aria-hidden="true">!</span>
+          <p><strong>For blood work, surgery, or a procedure:</strong> follow the exact instructions from the clinical team. "Fasting" may also restrict coffee, gum, supplements, and sometimes water.</p>
         </div>
-
-        <div class="screening-panel reveal">
-          <div class="screening-heading">
-            <span class="mini-label">US preventive guidance</span>
-            <h3>Screen on schedule, not from fear</h3>
-            <p>Age, anatomy, family history, smoking, genetics, prior results, and health status can move these timelines.</p>
-          </div>
-          <div class="screening-list">
-            <article><span>45–75</span><div><strong>Colorectal cancer</strong><p>Annual FIT and colonoscopy every 10 years are options. Ages 76–85 decide selectively; a positive stool test needs colonoscopy.</p></div></article>
-            <article><span>40–74</span><div><strong>Breast cancer</strong><p>Biennial mammography for average-risk women; high-risk plans differ.</p></div></article>
-            <article><span>21–65</span><div><strong>Cervical cancer</strong><p>Cytology and/or high-risk HPV testing intervals depend on age and history.</p></div></article>
-            <article><span>50–80</span><div><strong>Lung cancer</strong><p>Annual low-dose CT for eligible people with 20+ pack-years who smoke or quit within 15 years; health must allow curative treatment.</p></div></article>
-            <article><span>55–69</span><div><strong>Prostate cancer</strong><p>PSA screening is an individual decision after discussing benefits and harms; routine screening is not advised at 70+.</p></div></article>
-          </div>
-        </div>
-
-        <p class="personalization-note reveal"><strong>Personalize this section with a clinician.</strong> Screening recommendations change, and people with symptoms or higher risk should not wait for routine screening ages.</p>
       </div>
     </section>
 
-    <section class="section plan-section" id="plan">
+    <section class="section safety-section" id="safety">
       <div class="container">
-        <header class="section-heading section-heading-light reveal">
+        <header class="safety-heading reveal">
+          <span class="section-number">07</span>
+          <p class="eyebrow">Safety matters more than the clock</p>
+          <h2>Fasting is not safe for everyone</h2>
+          <p>Talk with a qualified clinician before fasting if health conditions, medicines, pregnancy, growth, or a history of disordered eating may change the risk.</p>
+        </header>
+
+        <div class="safety-grid">
+          <article class="safety-card reveal">
+            <div class="safety-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"></path><path d="M10.3 3.7 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"></path></svg>
+            </div>
+            <h3>Do not start without medical advice if you:</h3>
+            <ul class="check-list">
+              <li>Are pregnant, breastfeeding, under 18, frail, or underweight</li>
+              <li>Have a current or past eating disorder</li>
+              <li>Have type 1 diabetes or use insulin or sulfonylureas</li>
+              <li>Have cancer, receive cancer treatment, or are losing weight or muscle unintentionally</li>
+              <li>Take medicine that requires food or precise timing</li>
+              <li>Have kidney, liver, heart, or other significant chronic disease</li>
+              <li>Are recovering from surgery, illness, or a serious infection</li>
+            </ul>
+            <p class="safety-inline-note"><strong>Never change medicine on your own to make a fast work.</strong> Insulin, sulfonylureas, and meglitinides can cause low blood sugar when meals are missed. Too little insulin can cause severe high blood sugar or ketoacidosis, while SGLT2 inhibitors raise dehydration and ketoacidosis concerns during reduced intake.</p>
+            <p class="safety-inline-note"><strong>During cancer treatment:</strong> ESPEN recommends against fasting before, during, or after anticancer drugs because benefit is unproven and malnutrition is a known risk. Any research fasting protocol must be managed by the oncology team with nutritional monitoring.</p>
+          </article>
+
+          <article class="safety-card safety-card-stop reveal">
+            <div class="safety-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8l5-5Z"></path><path d="M12 7v6M12 17h.01"></path></svg>
+            </div>
+            <h3>Stop the fast and get help for:</h3>
+            <ul class="check-list">
+              <li>Fainting, confusion, a seizure, or trouble speaking</li>
+              <li>Chest pain, severe shortness of breath, or a racing or irregular heartbeat</li>
+              <li>Persistent vomiting or inability to keep fluids down</li>
+              <li>Severe weakness, worsening dizziness, or signs of dehydration</li>
+              <li>Symptoms of low blood sugar such as shaking, sweating, or confusion</li>
+            </ul>
+            <p class="urgent-note"><strong>Emergency symptoms:</strong> call local emergency services. Do not try to push through them for a fasting goal.</p>
+          </article>
+        </div>
+
+        <div class="long-fast-panel reveal">
+          <div>
+            <span class="long-fast-number">24+</span>
+            <span>hours</span>
+          </div>
+          <p><strong>Past one day, the risk-to-benefit balance changes.</strong> Multi-day fasting can disturb fluids, electrolytes, blood pressure, glucose, and heart rhythm. After more than five days with little or no food, NICE recommends cautious nutrition restart; risk is higher after more than ten days or when other risk factors are present.</p>
+          <a href="#sources">Read the clinical sources <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <p class="disclaimer reveal"><strong>This guide is educational, not personal medical advice.</strong> It cannot account for your diagnoses, medicines, lab results, or nutritional needs.</p>
+      </div>
+    </section>
+
+    <section class="section tips-section" id="tips">
+      <div class="container">
+        <header class="section-heading reveal">
           <div>
             <span class="section-number">08</span>
-            <p class="eyebrow">Make it real</p>
+            <p class="eyebrow">A gentler start</p>
           </div>
           <div>
-            <h2>A four-week rollout</h2>
-            <p>Change defaults in layers. A plan that survives ordinary life is more protective than an extreme protocol that lasts ten days.</p>
+            <h2>Make the easy things easier</h2>
+            <p>A sustainable routine should support energy, sleep, movement, and good meals, not compete with them.</p>
           </div>
         </header>
 
-        <ol class="rollout-grid">
-          <li class="rollout-card reveal">
-            <span class="rollout-week">Week 01</span>
-            <h3>Fix the food environment</h3>
-            <ul><li>Remove routine sugar drinks</li><li>Buy three easy vegetables and two fruits</li><li>Stock beans, oats, eggs, yogurt, nuts, and frozen food</li><li>Replace two processed-meat meals</li></ul>
+        <ol class="tips-list">
+          <li class="reveal">
+            <span>01</span>
+            <div><h3>Begin with 12 hours overnight</h3><p>Move dinner a little earlier or stop late-night snacking before trying to skip a meal.</p></div>
           </li>
-          <li class="rollout-card reveal">
-            <span class="rollout-week">Week 02</span>
-            <h3>Install movement</h3>
-            <ul><li>Schedule two strength sessions</li><li>Walk after one meal daily</li><li>Add two cardio sessions</li><li>Stand or walk every 30–60 minutes</li></ul>
+          <li class="reveal">
+            <span>02</span>
+            <div><h3>Prefer an earlier eating window</h3><p>When life allows, eating more earlier and finishing a few hours before bed may fit the body clock better.</p></div>
           </li>
-          <li class="rollout-card reveal">
-            <span class="rollout-week">Week 03</span>
-            <h3>Protect recovery</h3>
-            <ul><li>Set a stable wake time</li><li>Create an 8-hour sleep opportunity</li><li>Prepare tomorrow's breakfast or lunch</li><li>Address snoring, insomnia, or daytime sleepiness</li></ul>
+          <li class="reveal">
+            <span>03</span>
+            <div><h3>Hydrate normally</h3><p>Drink water to thirst. More water is not always better, and electrolyte needs vary with health, heat, and activity.</p></div>
           </li>
-          <li class="rollout-card reveal">
-            <span class="rollout-week">Week 04</span>
-            <h3>Close prevention gaps</h3>
-            <ul><li>Check blood pressure correctly</li><li>Review vaccines and screening</li><li>Test the home for radon</li><li>Move hot-food storage toward glass or steel as items wear out</li></ul>
+          <li class="reveal">
+            <span>04</span>
+            <div><h3>Build complete meals</h3><p>Include protein, fiber-rich plants, and minimally processed foods. A shorter window does not cancel poor nutrition.</p></div>
+          </li>
+          <li class="reveal">
+            <span>05</span>
+            <div><h3>Keep exercise sensible</h3><p>Easy movement is usually more comfortable while adapting. Stop if you feel faint, weak, or unwell.</p></div>
+          </li>
+          <li class="reveal">
+            <span>06</span>
+            <div><h3>Break a short fast with a normal meal</h3><p>Eat slowly and avoid turning the eating window into a binge. Prolonged fasts require individual refeeding guidance.</p></div>
           </li>
         </ol>
-
-        <div class="not-list reveal">
-          <span class="mini-label">Not required for excellent health</span>
-          <p>Perfect macros. An all-organic cart. A cabinet of supplements. Multi-day fasting. Raw milk. Detoxes. Fear of every can, preservative, seed oil, or scratched surface. A body can be well cared for without becoming a full-time project.</p>
-        </div>
       </div>
     </section>
 
     <section class="section faq-section" id="questions">
       <div class="container compact-container">
         <header class="center-heading reveal">
-          <p class="eyebrow">Reality checks</p>
-          <h2>Questions worth asking</h2>
+          <p class="eyebrow">Quick answers</p>
+          <h2>Questions people usually ask</h2>
         </header>
+
         <div class="faq-list">
           <details class="reveal">
-            <summary>Do preservatives and long ingredient lists cause cancer?</summary>
-            <p>Not as a category. Processed meat has convincing evidence and deserves specific action. Many approved preservatives have no established human cancer effect at typical exposure. Judge the food's overall role, dose, frequency, sodium, sugar, fiber, and evidence.</p>
+            <summary>Does sleeping count as fasting?</summary>
+            <p>Yes. The hours after your last calories and before breakfast are part of the fasting window. That is why a 12-hour overnight fast can be simple.</p>
           </details>
           <details class="reveal">
-            <summary>Should I throw away all nonstick cookware?</summary>
-            <p>No. Ordinary use of intact PTFE cookware has not been shown to cause cancer. Do not heat it empty, broil it, or exceed its temperature rating. Replace cookware that is badly peeling or delaminating.</p>
+            <summary>Does hunger mean the fast is working?</summary>
+            <p>Hunger is not a score. It often rises around usual meal times and may settle, but severe weakness, dizziness, confusion, or other warning signs are reasons to stop.</p>
           </details>
           <details class="reveal">
-            <summary>Is canned food unhealthy because of BPA?</summary>
-            <p>Canned-food intake can increase bisphenol exposure, so rotating dry, frozen, fresh, glass, and canned options is reasonable. Nutritious canned beans, fish, tomatoes, and vegetables can still improve a diet. "BPA-free" does not guarantee every substitute is safer.</p>
+            <summary>Can I exercise while fasting?</summary>
+            <p>Many healthy adults tolerate light or moderate exercise during a short fast. Hard training, heat, long fasts, and glucose-lowering medicines increase risk. Hydrate and do not ignore symptoms.</p>
           </details>
           <details class="reveal">
-            <summary>Are pasture-raised eggs healthier than conventional eggs?</summary>
-            <p>They can differ somewhat with feed and season, but no clinical advantage or cancer-prevention effect is established. "Pasture-raised" has no single federal stocking standard and is mainly a production or welfare choice. Omega-3-enriched eggs make a more specific nutrient claim.</p>
+            <summary>Will a longer fast create more autophagy?</summary>
+            <p>It may change nutrient-sensing signals more, but human studies cannot translate hours fasted into a whole-body autophagy level or guaranteed health result. Risk clearly rises with duration.</p>
           </details>
           <details class="reveal">
-            <summary>Do I need omega-3 capsules?</summary>
-            <p>Most people should start with two weekly servings of low-mercury fish. A fish- or algae-oil supplement can fill a dietary gap, but routine standard-dose fish oil has not prevented cancer or major cardiovascular events in generally healthy adults.</p>
+            <summary>Is fasting better than eating fewer calories each day?</summary>
+            <p>Not consistently. Across weight-loss studies, intermittent fasting is often similar to continuous calorie restriction. The better approach is the safe one you can sustain while meeting nutrition needs.</p>
           </details>
           <details class="reveal">
-            <summary>Is fasting required for prevention?</summary>
-            <p>No. A consistent eating pattern can help some people manage intake or late-night eating, but fasting is not required for metabolic health, autophagy, cancer prevention, or longevity. Food quality and sustainable energy balance matter more.</p>
+            <summary>Can fasting shrink a tumor?</summary>
+            <p>Current human evidence has not established that fasting by itself shrinks an existing tumor. Small studies of fasting and fasting-mimicking diets alongside standard treatment have mixed, preliminary findings. They do not justify replacing or delaying cancer care.</p>
           </details>
           <details class="reveal">
-            <summary>Can this plan guarantee I will not get cancer?</summary>
-            <p>No. Prevention changes probability, not destiny. Genetics, age, infections, environment, random cellular events, and factors we do not fully understand still matter. Symptoms and personal risk need medical evaluation.</p>
+            <summary>Can fasting reverse insulin resistance or diabetes?</summary>
+            <p>Time-restricted eating can modestly lower fasting glucose for some people, but effects on longer-term blood sugar (HbA1c) and directly measured insulin sensitivity are inconsistent. Remission can follow intensive diet and weight-loss programs, but fasting has not been shown to be the unique cause. Remission is not a cure, and medicines must be adjusted only with clinical supervision.</p>
           </details>
         </div>
       </div>
@@ -805,89 +939,193 @@
         <header class="section-heading reveal">
           <div>
             <span class="section-number">09</span>
-            <p class="eyebrow">Evidence library</p>
+            <p class="eyebrow">Research notes</p>
           </div>
           <div>
             <h2>Sources behind the guide</h2>
-            <p>Major guidelines, government resources, systematic reviews, and pivotal human studies were favored. Links open in a new tab.</p>
+            <p>Primary human research, major reviews, and clinical guidance were favored. Source links open in a new tab.</p>
           </div>
         </header>
 
-        <div class="source-groups">
-          <details class="source-group reveal" open>
-            <summary><span>Foundation and food</span><small>12 sources</small></summary>
-            <div class="source-list">
-              <a href="https://pubmed.ncbi.nlm.nih.gov/32515498/" target="_blank" rel="noreferrer"><span>01</span><div><strong>American Cancer Society prevention guideline</strong><small>Diet, activity, body weight, and alcohol recommendations for cancer prevention</small></div></a>
-              <a href="https://www.wcrf.org/preventing-cancer/cancer-prevention/our-cancer-prevention-recommendations/" target="_blank" rel="noreferrer"><span>02</span><div><strong>World Cancer Research Fund recommendations</strong><small>Evidence-ranked prevention guidance on food, weight, activity, meat, and alcohol</small></div></a>
-              <a href="https://cdn.realfood.gov/DGA.pdf" target="_blank" rel="noreferrer"><span>03</span><div><strong>Dietary Guidelines for Americans, 2025–2030</strong><small>Federal eating-pattern, nutrient, sodium, added-sugar, and saturated-fat guidance</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/30638909/" target="_blank" rel="noreferrer"><span>04</span><div><strong>Carbohydrate quality and human health</strong><small>Large review linking fiber and whole grains with lower cardiometabolic and colorectal-cancer risk</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/31105044/" target="_blank" rel="noreferrer"><span>05</span><div><strong>NIH ultra-processed diet trial</strong><small>Participants ate roughly 500 extra calories daily and gained weight on the ultra-processed diet</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/38418082/" target="_blank" rel="noreferrer"><span>06</span><div><strong>Ultra-processed food umbrella review</strong><small>Broad adverse associations, while emphasizing that much long-term evidence is observational</small></div></a>
-              <a href="https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet" target="_blank" rel="noreferrer"><span>07</span><div><strong>FDA sodium guidance</strong><small>Daily limit, label percentages, and the connection between sodium and blood pressure</small></div></a>
-              <a href="https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label" target="_blank" rel="noreferrer"><span>08</span><div><strong>FDA added-sugar guidance</strong><small>How to interpret added sugar and its Daily Value on packaged food</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/26514947/" target="_blank" rel="noreferrer"><span>09</span><div><strong>IARC processed-meat evaluation</strong><small>Processed meat causes colorectal cancer; red-meat evidence is more limited</small></div></a>
-              <a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet" target="_blank" rel="noreferrer"><span>10</span><div><strong>NCI alcohol and cancer fact sheet</strong><small>Alcohol causes multiple cancers; lower intake means lower alcohol-related risk</small></div></a>
-              <a href="https://www.fda.gov/food/consumers/advice-about-eating-fish" target="_blank" rel="noreferrer"><span>11</span><div><strong>FDA/EPA fish advice</strong><small>Low-mercury choices and practical seafood frequency guidance</small></div></a>
-              <a href="https://www.fda.gov/food/buy-store-serve-safe-food/raw-milk-misconceptions-and-danger-raw-milk-consumption" target="_blank" rel="noreferrer"><span>12</span><div><strong>FDA raw-milk safety review</strong><small>Documents infection risks and corrects common claims about pasteurization</small></div></a>
-            </div>
-          </details>
-
-          <details class="source-group reveal">
-            <summary><span>Labels, packaging, and cookware</span><small>13 sources</small></summary>
-            <div class="source-list">
-              <a href="https://www.ams.usda.gov/grades-standards/organic-standards" target="_blank" rel="noreferrer"><span>13</span><div><strong>USDA Organic Standards</strong><small>What the organic seal governs and what it does not guarantee</small></div></a>
-              <a href="https://www.ams.usda.gov/publications/content/cage-free-verification-usda-graded-shell-eggs" target="_blank" rel="noreferrer"><span>14</span><div><strong>USDA cage-free verification</strong><small>Defines cage-free housing without implying superior human nutrition</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/37930102/" target="_blank" rel="noreferrer"><span>15</span><div><strong>Organic food and health systematic review</strong><small>Lower exposure biomarkers, but uncertain long-term clinical advantage</small></div></a>
-              <a href="https://www.fda.gov/consumers/consumer-updates/7-tips-cleaning-fruits-vegetables" target="_blank" rel="noreferrer"><span>16</span><div><strong>FDA produce-washing guidance</strong><small>Running water, rubbing, and drying without soap or commercial wash</small></div></a>
-              <a href="https://www.fda.gov/food/food-packaging-other-substances-come-contact-food-information-consumers/bisphenol-bpa-use-food-contact-application" target="_blank" rel="noreferrer"><span>17</span><div><strong>FDA review of BPA in food contact</strong><small>Current US regulatory position and authorized packaging uses</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/21450549/" target="_blank" rel="noreferrer"><span>18</span><div><strong>Food packaging intervention study</strong><small>Fresh-food and canned-food periods produced measurable changes in BPA and phthalate metabolites</small></div></a>
-              <a href="https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods" target="_blank" rel="noreferrer"><span>19</span><div><strong>FDA microplastics review</strong><small>Exposure is under study; current food-risk evidence remains insufficient</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/37343248/" target="_blank" rel="noreferrer"><span>20</span><div><strong>Plastic-container release study</strong><small>Laboratory evidence that microwaving and wear can release micro- and nanoplastics</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/25706449/" target="_blank" rel="noreferrer"><span>21</span><div><strong>PTFE fume review</strong><small>Overheating can cause acute polymer-fume illness; normal use is a distinct exposure</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/38043561/" target="_blank" rel="noreferrer"><span>22</span><div><strong>IARC evaluation of PFOA and PFOS</strong><small>Hazard classifications for sustained systemic PFAS exposure, not proof about ordinary PTFE-pan use</small></div></a>
-              <a href="https://www.fda.gov/food/process-contaminants-food/authorized-uses-pfas-food-contact-applications" target="_blank" rel="noreferrer"><span>23</span><div><strong>FDA PFAS packaging update</strong><small>Intentional grease-proofing uses were phased out of authorized US paper packaging</small></div></a>
-              <a href="https://www.fda.gov/food/environmental-contaminants-food/lead-food-and-foodwares" target="_blank" rel="noreferrer"><span>24</span><div><strong>FDA lead in foodware guidance</strong><small>Lead risks from improper glazes and some imported or artisanal cookware</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/23984718/" target="_blank" rel="noreferrer"><span>25</span><div><strong>Metal release from stainless cookware</strong><small>Nickel and chromium release can rise with new pans and long acidic cooking</small></div></a>
-            </div>
-          </details>
-
-          <details class="source-group reveal">
-            <summary><span>Movement, recovery, and preventive care</span><small>12 sources</small></summary>
-            <div class="source-list">
-              <a href="https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines" target="_blank" rel="noreferrer"><span>26</span><div><strong>US Physical Activity Guidelines</strong><small>Aerobic, strength, sedentary-time, and age-specific recommendations</small></div></a>
-              <a href="https://www.nhlbi.nih.gov/health/sleep/how-much-sleep" target="_blank" rel="noreferrer"><span>27</span><div><strong>NHLBI sleep-duration guidance</strong><small>Age-based sleep needs and the adult 7–9 hour range</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/23343063/" target="_blank" rel="noreferrer"><span>28</span><div><strong>Smoking and mortality in the United States</strong><small>Current smokers lost more than a decade of life; earlier quitting avoided most excess mortality</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/26724178/" target="_blank" rel="noreferrer"><span>29</span><div><strong>Blood-pressure treatment meta-analysis</strong><small>Lowering systolic pressure reduced cardiovascular events, stroke, and mortality</small></div></a>
-              <a href="https://www.cdc.gov/vaccines-adults/recommended-vaccines/" target="_blank" rel="noreferrer"><span>30</span><div><strong>CDC adult vaccination schedule</strong><small>Current age- and risk-based vaccine recommendations</small></div></a>
-              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening" target="_blank" rel="noreferrer"><span>31</span><div><strong>USPSTF colorectal screening</strong><small>Screening ages, intervals, and accepted test options</small></div></a>
-              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening" target="_blank" rel="noreferrer"><span>32</span><div><strong>USPSTF breast screening</strong><small>Biennial mammography for average-risk women ages 40–74</small></div></a>
-              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening" target="_blank" rel="noreferrer"><span>33</span><div><strong>USPSTF cervical screening</strong><small>Age-appropriate cytology and HPV-testing strategies</small></div></a>
-              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening" target="_blank" rel="noreferrer"><span>34</span><div><strong>USPSTF lung screening</strong><small>Annual low-dose CT criteria for people with substantial smoking history</small></div></a>
-              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/prostate-cancer-screening" target="_blank" rel="noreferrer"><span>35</span><div><strong>USPSTF prostate screening</strong><small>Shared decision-making for PSA screening and its potential harms</small></div></a>
-              <a href="https://www.epa.gov/radon" target="_blank" rel="noreferrer"><span>36</span><div><strong>EPA radon guidance</strong><small>Testing, action levels, and home mitigation</small></div></a>
-              <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noreferrer"><span>37</span><div><strong>AirNow Air Quality Index</strong><small>Actionable air-pollution and wildfire-smoke categories</small></div></a>
-            </div>
-          </details>
-
-          <details class="source-group reveal">
-            <summary><span>Supplements</span><small>10 sources</small></summary>
-            <div class="source-list">
-              <a href="https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/" target="_blank" rel="noreferrer"><span>38</span><div><strong>NIH ODS exercise supplements</strong><small>Creatine efficacy, dosing, and safety evidence</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/42027564/" target="_blank" rel="noreferrer"><span>39</span><div><strong>2026 creatine meta-analysis</strong><small>Strength and body-composition outcomes with resistance training</small></div></a>
-              <a href="https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/" target="_blank" rel="noreferrer"><span>40</span><div><strong>NIH ODS omega-3 review</strong><small>Food sources, supplement evidence, dosing, and interactions</small></div></a>
-              <a href="https://pubmed.ncbi.nlm.nih.gov/30415637/" target="_blank" rel="noreferrer"><span>41</span><div><strong>VITAL omega-3 trial</strong><small>Routine supplementation did not reduce major cardiovascular events or cancer overall</small></div></a>
-              <a href="https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/" target="_blank" rel="noreferrer"><span>42</span><div><strong>NIH ODS vitamin D review</strong><small>Requirements, deficiency, upper limits, and health-outcome evidence</small></div></a>
-              <a href="https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/" target="_blank" rel="noreferrer"><span>43</span><div><strong>NIH ODS magnesium review</strong><small>Requirements, food sources, supplement limits, and interactions</small></div></a>
-              <a href="https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/" target="_blank" rel="noreferrer"><span>44</span><div><strong>NIH ODS multivitamin review</strong><small>Mixed evidence and no established mortality or cancer-prevention benefit</small></div></a>
-              <a href="https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/" target="_blank" rel="noreferrer"><span>45</span><div><strong>NIH ODS probiotics review</strong><small>Benefits are strain- and condition-specific, not universal</small></div></a>
-              <a href="https://www.usp.org/verification-services/verified-mark" target="_blank" rel="noreferrer"><span>46</span><div><strong>USP Verified program</strong><small>Independent checks for supplement identity, strength, and manufacturing quality</small></div></a>
-              <a href="https://www.nsf.org/consumer-resources/health-and-safety-tips/dietary-supplements" target="_blank" rel="noreferrer"><span>47</span><div><strong>NSF supplement certification</strong><small>Quality and contaminant testing, including sport-specific certification</small></div></a>
-            </div>
-          </details>
+        <div class="source-list">
+          <div class="source-group-label"><span>Physiology, autophagy and general outcomes</span></div>
+          <a class="source-item reveal" href="https://www.nejm.org/doi/full/10.1056/NEJMra1905136" target="_blank" rel="noreferrer">
+            <span class="source-index">01</span>
+            <span><strong>Effects of Intermittent Fasting on Health, Aging, and Disease</strong><small>Narrative review of fuel switching and stress responses; much of the disease and longevity evidence comes from animals</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5783752/" target="_blank" rel="noreferrer">
+            <span class="source-index">02</span>
+            <span><strong>Flipping the Metabolic Switch</strong><small>Review of the variable shift from glycogen toward fat and ketones; it does not establish an autophagy start time</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/16848698/" target="_blank" rel="noreferrer">
+            <span class="source-index">03</span>
+            <span><strong>Fuel Metabolism in Starvation</strong><small>Physiology review showing that prolonged starvation increases fat and ketone use while the body keeps making necessary glucose</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://www.mdpi.com/2072-6643/11/6/1234" target="_blank" rel="noreferrer">
+            <span class="source-index">04</span>
+            <span><strong>Early Time-Restricted Feeding and Markers of Autophagy in Humans</strong><small>Four-day, 11-person trial found slightly lower 24-hour glucose and higher whole-blood LC3A gene expression, but did not measure autophagic flux</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://doi.org/10.1113/JP287938" target="_blank" rel="noreferrer">
+            <span class="source-index">05</span>
+            <span><strong>Intermittent Time-Restricted Eating May Increase Autophagic Flux in Humans</strong><small>Exploratory 121-person analysis found a larger six-month blood-cell flux change versus standard care, but no clear increase within the fasting group itself</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://doi.org/10.1016/j.nut.2022.111662" target="_blank" rel="noreferrer">
+            <span class="source-index">06</span>
+            <span><strong>Fasting Markers in Mouse Liver, but Not Human Muscle</strong><small>Mouse-and-human study found marker changes in mouse liver but no activation signal from the selected markers in mouse or human muscle</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://www.tandfonline.com/doi/full/10.1080/15548627.2020.1797280" target="_blank" rel="noreferrer">
+            <span class="source-index">07</span>
+            <span><strong>Guidelines for Monitoring Autophagy, 4th edition</strong><small>Methods consensus warning that one marker cannot prove autophagic flux; multiple tests and tissue-specific interpretation are needed</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://www.nejm.org/doi/full/10.1056/NEJMoa2114833" target="_blank" rel="noreferrer">
+            <span class="source-index">08</span>
+            <span><strong>Calorie Restriction with or without Time-Restricted Eating</strong><small>In 139 adults with obesity, adding an eight-hour eating window to the same calorie-restricted diet brought no extra 12-month benefit</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://www.nia.nih.gov/news/calorie-restriction-and-fasting-diets-what-do-we-know" target="_blank" rel="noreferrer">
+            <span class="source-index">09</span>
+            <span><strong>Calorie Restriction and Fasting Diets: What Do We Know?</strong><small>NIH overview concluding that human evidence is not sufficient to recommend one fasting regimen to the public</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://www.niddk.nih.gov/health-information/professionals/diabetes-discoveries-practice/fasting-safely-with-diabetes" target="_blank" rel="noreferrer">
+            <span class="source-index">10</span>
+            <span><strong>Fasting Safely with Diabetes</strong><small>NIDDK expert guidance on low or high glucose, ketoacidosis, dehydration, monitoring, and supervised medicine changes</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://www.nice.org.uk/guidance/cg32/chapter/Recommendations" target="_blank" rel="noreferrer">
+            <span class="source-index">11</span>
+            <span><strong>Nutrition Support and Refeeding Risk Guidance</strong><small>NICE advises cautious nutrition restart after more than five days with little or no food and specialist care when high-risk criteria are present</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/39059384/" target="_blank" rel="noreferrer">
+            <span class="source-index">12</span>
+            <span><strong>International Consensus on Fasting Terminology</strong><small>Expert consensus standardizing terms such as time-restricted eating and alternate-day fasting; it does not establish health benefits</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/37377031/" target="_blank" rel="noreferrer">
+            <span class="source-index">13</span>
+            <span><strong>Efficacy and Safety of Prolonged Water Fasting</strong><small>Narrative review found short-term weight loss and higher ketones in small supervised studies; lasting benefits and safety remain uncertain</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://doi.org/10.1136/bmj-2024-082007" target="_blank" rel="noreferrer">
+            <span class="source-index">14</span>
+            <span><strong>Intermittent Fasting Strategies and Cardiometabolic Risk Factors</strong><small>Across 99 randomized trials, fasting and daily calorie restriction were broadly similar; alternate-day fasting had only a small short-term weight advantage</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://doi.org/10.1136/bmjmed-2024-001071" target="_blank" rel="noreferrer">
+            <span class="source-index">15</span>
+            <span><strong>Timing and Duration of Time-Restricted Eating</strong><small>2026 review of 41 randomized trials; early eating performed better than late eating for weight and fasting insulin, but no window length was consistently best</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <div class="source-group-label"><span>Cancer and tumor claims</span></div>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/40970988/" target="_blank" rel="noreferrer">
+            <span class="source-index">16</span>
+            <span><strong>Intermittent Fasting During Cancer Treatment</strong><small>Review of nine studies and 354 patients; no treatment or chemotherapy-toxicity benefit was demonstrated, but evidence was too limited for firm conclusions</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/37375570/" target="_blank" rel="noreferrer">
+            <span class="source-index">17</span>
+            <span><strong>Therapeutic Fasting and Chemotherapy Side Effects</strong><small>Nine-study review found no clear reduction in moderate-to-severe side effects or neutropenia with fasting-like regimens</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/32576828/" target="_blank" rel="noreferrer">
+            <span class="source-index">18</span>
+            <span><strong>The Randomized DIRECT Breast Cancer Trial</strong><small>Complete response and severe side effects did not differ; scans and results among people who followed the diet closely favored FMD but need confirmation</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/32619561/" target="_blank" rel="noreferrer">
+            <span class="source-index">19</span>
+            <span><strong>The Randomized ERGO2 Glioma Trial</strong><small>Ketogenic diet plus a three-day fast around reirradiation did not improve six-month progression-free survival, overall progression-free survival, or survival</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/39703333/" target="_blank" rel="noreferrer">
+            <span class="source-index">20</span>
+            <span><strong>FMD During Breast Cancer Chemotherapy</strong><small>Small 44-person trial reported better pathology and scan response categories; the FMD arm also received omega-3, survival was not tested, and replication is needed</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/39694040/" target="_blank" rel="noreferrer">
+            <span class="source-index">21</span>
+            <span><strong>The BREAKFAST Triple-Negative Breast Cancer Study</strong><small>All 30 patients received chemotherapy plus FMD and 17 also received metformin; there was no chemotherapy-only group and enrollment stopped early</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/37615485/" target="_blank" rel="noreferrer">
+            <span class="source-index">22</span>
+            <span><strong>FMD and Survival in Advanced Triple-Negative Breast Cancer</strong><small>Nonrandomized comparison found longer median survival in 14 FMD patients than in 76 separate patients; selection and other differences prevent causal conclusions</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/35810555/" target="_blank" rel="noreferrer">
+            <span class="source-index">23</span>
+            <span><strong>Five Exceptional Tumor Responders</strong><small>Five selected durable responders from a 101-person single-arm trial; all received standard treatment with FMD, so the diet's effect cannot be separated</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/28751651/" target="_blank" rel="noreferrer">
+            <span class="source-index">24</span>
+            <span><strong>Targeting Autophagy in Cancer</strong><small>Mechanistic review: autophagy may suppress tumor initiation yet support survival and treatment resistance in established tumors</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/41677881/" target="_blank" rel="noreferrer">
+            <span class="source-index">25</span>
+            <span><strong>FMD and Tumor Metabolism: Systematic Review</strong><small>2026 review of 15 preclinical studies; every included efficacy experiment used mouse cancer models, not people</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <div class="source-group-label"><span>Insulin sensitivity and remission</span></div>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/42507108/" target="_blank" rel="noreferrer">
+            <span class="source-index">26</span>
+            <span><strong>Time-Restricted Eating in Prediabetes and Type 2 Diabetes</strong><small>Ten trials and 599 people: versus control diets, time-restricted eating modestly lowered fasting glucose and weight; HbA1c did not clearly improve and sensitivity findings were inconclusive</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/38956175/" target="_blank" rel="noreferrer">
+            <span class="source-index">27</span>
+            <span><strong>Intermittent Fasting in Prediabetes and Type 2 Diabetes</strong><small>Fourteen studies and 1,101 adults: several markers improved versus control diets, but insulin and HbA1c did not improve versus calorie restriction</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/36515429/" target="_blank" rel="noreferrer">
+            <span class="source-index">28</span>
+            <span><strong>Intermittent Calorie Restriction and Diabetes Remission</strong><small>In a 72-person trial, an intensive 840-calorie program produced 47.2% remission and 5.9 kg weight loss; the control lacked matched calorie restriction</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/41964971/" target="_blank" rel="noreferrer">
+            <span class="source-index">29</span>
+            <span><strong>The DIREM Diabetes Remission Trial</strong><small>In a 120-person trial, remission was 30.0% with 16:8 eating plus a calorie-restricted diet and 22.5% with the same diet alone; the difference was not clear</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9477920/" target="_blank" rel="noreferrer">
+            <span class="source-index">30</span>
+            <span><strong>Directly Measured Insulin Sensitivity in Type 2 Diabetes</strong><small>Three-week crossover trial in 14 adults: time-restricted eating improved glucose but not whole-body, liver, or muscle sensitivity on specialized clamp tests</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8929179/" target="_blank" rel="noreferrer">
+            <span class="source-index">31</span>
+            <span><strong>International Consensus on Type 2 Diabetes Remission</strong><small>Defines remission as HbA1c below 6.5%, measured at least three months after stopping usual glucose-lowering medicine; yearly monitoring remains necessary</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://pubmed.ncbi.nlm.nih.gov/41692034/" target="_blank" rel="noreferrer">
+            <span class="source-index">32</span>
+            <span><strong>Cochrane Review of Intermittent Fasting</strong><small>Twenty-two studies and 1,995 adults: through 12 months, fasting may make little or no weight-loss difference versus regular advice; evidence was mostly low certainty</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <div class="source-group-label"><span>Clinical guidance</span></div>
+          <a class="source-item reveal" href="https://www.espen.org/files/ESPEN-Guidelines/ESPEN-practical-guideline-clinical-nutrition-in-cancer.pdf" target="_blank" rel="noreferrer">
+            <span class="source-index">33</span>
+            <span><strong>ESPEN Clinical Nutrition in Cancer Guideline</strong><small>Does not recommend fasting before, during, or after anticancer drugs because benefit is unproven and malnutrition is a known risk</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+          <a class="source-item reveal" href="https://doi.org/10.1200/JCO.22.00687" target="_blank" rel="noreferrer">
+            <span class="source-index">34</span>
+            <span><strong>ASCO Exercise, Diet, and Weight Management Guideline</strong><small>Found evidence for other diet and weight-loss interventions during active cancer treatment very limited; it made no fasting-specific recommendation</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
         </div>
 
         <div class="source-method reveal">
-          <p><strong>Method:</strong> PubMed, major systematic reviews, US government guidance, and international cancer-prevention guidance were reviewed through August 19, 2026. Recommendations were ranked by human outcomes, consistency, and practical impact. This is a curated evidence review, not a registered systematic review.</p>
+          <p><strong>How claims were handled:</strong> PubMed, Europe PMC, ClinicalTrials.gov, recent systematic reviews, and citation chains were screened through August 18, 2026. Human clinical outcomes were prioritized over biomarkers, mechanisms, and animal work. This was a broad evidence review, not a registered systematic review, so the list is curated rather than every laboratory paper ever published.</p>
         </div>
       </div>
     </section>
@@ -897,23 +1135,30 @@
     <div class="container footer-grid">
       <div>
         <a class="brand footer-brand" href="#top">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 18h7l4-11 5 19 4-8h6"></path></svg></span>
-          <span class="brand-copy"><strong>The Health Standard</strong><small>prevention over perfection</small></span>
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>The Fasting Window</strong><small>clear science, careful claims</small></span>
         </a>
-        <p>An independent educational guide for making practical health decisions.</p>
+        <p>An independent educational guide for sharing with friends and family.</p>
+        <p class="footer-companion">Fasting is one small lever. For the habits that matter more, read <a href="prevention.html">The Health Standard</a>, a prevention guide covering food, movement, sleep, and preventive care.</p>
       </div>
       <div class="footer-actions">
-        <button class="button button-small share-button" type="button">Share guide</button>
-        <button class="button button-small print-button" type="button">Print / save PDF</button>
+        <button class="text-button share-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.5-4.4M8.2 13.2l7.5 4.4"></path></svg>
+          Share guide
+        </button>
+        <button class="text-button print-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3"></path><path d="M7 14h10v7H7z"></path></svg>
+          Print or save PDF
+        </button>
       </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>Evidence reviewed August 2026</span>
-      <span>Educational only, not personal medical advice</span>
+      <div class="footer-bottom">
+        <span>Educational only. Not medical advice.</span>
+        <span>Last evidence review: August 18, 2026</span>
+        <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
 </body>
 </html>

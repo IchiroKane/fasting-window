@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe5">
+  <meta name="color-scheme" content="light dark">
+  <title>The Health Standard | An evidence-based prevention field guide</title>
+  <meta name="description" content="A practical, evidence-ranked guide to food, movement, sleep, safer kitchen choices, supplements, screening, and long-term disease prevention.">
+  <meta property="og:title" content="The Health Standard">
+  <meta property="og:description" content="Build better defaults for food, training, recovery, safer household choices, and preventive care without health hype.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ichirokane.github.io/fasting-window/prevention.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://ichirokane.github.io/fasting-window/prevention.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2315221d%27/%3E%3Cpath%20d=%27M16%2035h10l5-15%207%2027%205-12h6%27%20fill=%27none%27%20stroke=%27%23d9ef72%27%20stroke-width=%275%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="prevention.css">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("health-standard-theme");
+      const theme = savedTheme === "light" || savedTheme === "dark"
+        ? savedTheme
+        : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the guide</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="The Health Standard home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M3 18h7l4-11 5 19 4-8h6"></path></svg>
+        </span>
+        <span class="brand-copy">
+          <strong>The Health Standard</strong>
+          <small>prevention field manual</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#start">Start</a>
+        <a href="#eat">Eat</a>
+        <a href="#shop">Shop</a>
+        <a href="#kitchen">Kitchen</a>
+        <a href="#train">Train</a>
+        <a href="#prevent">Prevent</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.6 8.6 0 0 1 8.8 4 8.7 8.7 0 1 0 20 15.2Z"></path></svg>
+        </button>
+        <button class="icon-button share-button" type="button" aria-label="Share this guide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="edition-line">
+            <span>US edition</span>
+            <span>Reviewed August 2026</span>
+          </div>
+          <p class="eyebrow">An evidence-based prevention playbook</p>
+          <h1>Health is built in ordinary days.</h1>
+          <p class="hero-intro">Food, movement, sleep, safer household choices, and preventive care matter. Perfection, fear, and expensive wellness products do not.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#start">Build your baseline</a>
+            <a class="button button-ghost" href="#sources">See the evidence</a>
+          </div>
+          <div class="hero-trust">
+            <span>Plain language</span>
+            <span>Risk-proportional</span>
+            <span>No sponsored products</span>
+          </div>
+        </div>
+
+        <div class="hero-instrument reveal" role="group" aria-label="The five layers of a prevention plan">
+          <div class="instrument-top">
+            <span class="instrument-label">Health stack / 05 layers</span>
+            <span class="live-dot">Evidence on</span>
+          </div>
+          <div class="stack-visual">
+            <article class="stack-row stack-row-primary">
+              <span>01</span>
+              <div><strong>Eat well</strong><small>Plants, fiber, protein, healthy fats</small></div>
+              <i style="--fill: 96%"></i>
+            </article>
+            <article class="stack-row">
+              <span>02</span>
+              <div><strong>Build capacity</strong><small>Cardio, strength, less sitting</small></div>
+              <i style="--fill: 88%"></i>
+            </article>
+            <article class="stack-row">
+              <span>03</span>
+              <div><strong>Recover</strong><small>Sleep, connection, oral health</small></div>
+              <i style="--fill: 80%"></i>
+            </article>
+            <article class="stack-row">
+              <span>04</span>
+              <div><strong>Reduce exposure</strong><small>Smoke, alcohol, UV, radon, heat</small></div>
+              <i style="--fill: 70%"></i>
+            </article>
+            <article class="stack-row">
+              <span>05</span>
+              <div><strong>Use medicine</strong><small>Vaccines, screening, treatment</small></div>
+              <i style="--fill: 62%"></i>
+            </article>
+          </div>
+          <p class="instrument-note"><strong>Order matters.</strong> Fix the foundation before optimizing containers, labels, or supplements.</p>
+        </div>
+      </div>
+
+      <div class="container evidence-ribbon reveal">
+        <article>
+          <span class="evidence-dot evidence-dot-strong"></span>
+          <div><strong>Established</strong><small>Supported by guidelines or consistent human evidence</small></div>
+        </article>
+        <article>
+          <span class="evidence-dot evidence-dot-context"></span>
+          <div><strong>Context matters</strong><small>Useful for certain people, doses, or situations</small></div>
+        </article>
+        <article>
+          <span class="evidence-dot evidence-dot-uncertain"></span>
+          <div><strong>Still uncertain</strong><small>Reasonable precaution, but outcomes are not proven</small></div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="scope-note">
+      <div class="container scope-inner">
+        <span>Read this first</span>
+        <p>No routine can eliminate cancer or guarantee a long life. This guide ranks practical prevention actions; it does not replace care for symptoms, diagnoses, pregnancy, medications, or individual risk.</p>
+      </div>
+    </aside>
+
+    <section class="section start-section" id="start">
+      <div class="container">
+        <header class="section-heading reveal">
+          <div>
+            <span class="section-number">01</span>
+            <p class="eyebrow">Start with the foundation</p>
+          </div>
+          <div>
+            <h2>The order of operations</h2>
+            <p>A healthy life is not a scavenger hunt for toxins. Make high-return choices automatic, then add smaller precautions where they are easy.</p>
+          </div>
+        </header>
+
+        <div class="priority-grid">
+          <article class="priority-card priority-card-featured reveal">
+            <span class="priority-index">A</span>
+            <div>
+              <span class="evidence-pill evidence-pill-strong">Daily foundation</span>
+              <h3>Eat mostly real food</h3>
+              <p>Build around vegetables, fruit, beans, lentils, whole grains, nuts, seeds, eggs, plain dairy, fish, and minimally processed proteins.</p>
+            </div>
+          </article>
+          <article class="priority-card reveal">
+            <span class="priority-index">B</span>
+            <div>
+              <span class="evidence-pill evidence-pill-strong">High impact</span>
+              <h3>Train heart and muscle</h3>
+              <p>Move most days, accumulate cardio, and strength-train every major muscle group at least twice weekly.</p>
+            </div>
+          </article>
+          <article class="priority-card reveal">
+            <span class="priority-index">C</span>
+            <div>
+              <span class="evidence-pill evidence-pill-strong">High impact</span>
+              <h3>Protect sleep</h3>
+              <p>Give adults 7–9 hours with a regular schedule. Treat persistent insomnia and possible sleep apnea as health issues.</p>
+            </div>
+          </article>
+          <article class="priority-card reveal">
+            <span class="priority-index">D</span>
+            <div>
+              <span class="evidence-pill evidence-pill-strong">If relevant, first</span>
+              <h3>Remove the big exposures</h3>
+              <p>No tobacco. Minimize alcohol. Avoid tanning beds, secondhand smoke, uncontrolled radon, and unprotected workplace hazards.</p>
+            </div>
+          </article>
+          <article class="priority-card reveal">
+            <span class="priority-index">E</span>
+            <div>
+              <span class="evidence-pill evidence-pill-context">Personalized</span>
+              <h3>Know and treat your numbers</h3>
+              <p>Blood pressure, lipids, and glucose can cause silent damage. Lifestyle and indicated medical treatment work together.</p>
+            </div>
+          </article>
+          <article class="priority-card reveal">
+            <span class="priority-index">F</span>
+            <div>
+              <span class="evidence-pill evidence-pill-context">Age and risk based</span>
+              <h3>Vaccinate and screen</h3>
+              <p>HPV and hepatitis B vaccines prevent cancers. Evidence-based screening can find disease early or prevent it.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="guardrail reveal">
+          <div class="guardrail-mark" aria-hidden="true">80/20</div>
+          <div>
+            <span class="mini-label">Priority guardrail</span>
+            <h3>Do not spend more energy fearing a plastic lid than fixing sleep, movement, blood pressure, tobacco, alcohol, or diet.</h3>
+          </div>
+        </div>
+
+        <div class="habit-console reveal" id="weekly-checklist">
+          <div class="habit-console-heading">
+            <div>
+              <span class="mini-label">Private, stored only on this device</span>
+              <h3>Your weekly baseline</h3>
+              <p>Use this as a direction check, not a score of your worth.</p>
+            </div>
+            <div class="progress-ring" id="habit-progress" role="progressbar" aria-label="0 of 8 habits checked" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" style="--progress: 0deg">
+              <span><strong id="habit-count">0</strong><small>/ 8</small></span>
+            </div>
+          </div>
+          <form class="habit-grid" aria-label="Weekly health habits">
+            <label><input type="checkbox" data-habit="plants"><span><strong>Plants most meals</strong><small>Fruit, vegetables, beans, whole grains</small></span></label>
+            <label><input type="checkbox" data-habit="protein"><span><strong>Protein covered</strong><small>Enough food to support muscle and recovery</small></span></label>
+            <label><input type="checkbox" data-habit="cardio"><span><strong>Cardio target</strong><small>150+ moderate minutes this week</small></span></label>
+            <label><input type="checkbox" data-habit="strength"><span><strong>Strength twice</strong><small>All major muscle groups</small></span></label>
+            <label><input type="checkbox" data-habit="sleep"><span><strong>Sleep protected</strong><small>7–9 hours with a regular window</small></span></label>
+            <label><input type="checkbox" data-habit="drinks"><span><strong>Drinks intentional</strong><small>Water default; little or no alcohol</small></span></label>
+            <label><input type="checkbox" data-habit="oral"><span><strong>Oral care daily</strong><small>Brush twice and clean between teeth</small></span></label>
+            <label><input type="checkbox" data-habit="care"><span><strong>Care is current</strong><small>Medicines, vaccines, or due screening</small></span></label>
+          </form>
+          <button class="text-button" id="reset-habits" type="button">Reset checklist</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section eat-section" id="eat">
+      <div class="container">
+        <header class="section-heading section-heading-light reveal">
+          <div>
+            <span class="section-number">02</span>
+            <p class="eyebrow">Everyday food</p>
+          </div>
+          <div>
+            <h2>Build a default plate</h2>
+            <p>You do not need a perfect diet name. A Mediterranean- or DASH-style pattern works because its defaults are hard to misunderstand.</p>
+          </div>
+        </header>
+
+        <div class="plate-layout">
+          <div class="plate-visual reveal" role="img" aria-label="A plate with half vegetables and fruit, one quarter protein, and one quarter whole-food carbohydrates">
+            <div class="plate">
+              <div class="plate-slice plate-plants"><span><strong>1/2</strong> plants</span></div>
+              <div class="plate-slice plate-protein"><span><strong>1/4</strong> protein</span></div>
+              <div class="plate-slice plate-carbs"><span><strong>1/4</strong> whole-food carbs</span></div>
+              <div class="plate-center">+</div>
+            </div>
+            <div class="plate-sides">
+              <span>Healthy fat</span>
+              <span>Water first</span>
+            </div>
+          </div>
+
+          <div class="plate-copy reveal">
+            <span class="mini-label">Use this most of the time</span>
+            <h3>Color + fiber + protein + enough energy</h3>
+            <p>Choose foods you can repeat, afford, and enjoy. Variety across the week matters more than forcing a different superfood into every meal.</p>
+            <dl class="target-grid">
+              <div><dt>Fiber</dt><dd><strong>~30 g</strong><span>per day is a practical target</span></dd></div>
+              <div><dt>Plants</dt><dd><strong>5+</strong><span>fruit and vegetable servings</span></dd></div>
+              <div><dt>Seafood</dt><dd><strong>2x</strong><span>weekly, favor low-mercury fish</span></dd></div>
+              <div><dt>Sodium</dt><dd><strong>&lt;2,300 mg</strong><span>unless your clinician says otherwise</span></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="food-lanes">
+          <article class="food-lane food-lane-go reveal">
+            <div class="lane-heading"><span>Eat often</span><strong>Make these easy</strong></div>
+            <ul class="food-chip-list">
+              <li>Leafy greens</li><li>Broccoli and cabbage</li><li>Tomatoes</li><li>Berries</li>
+              <li>Citrus</li><li>Beans and lentils</li><li>Oats and barley</li><li>Whole grains</li>
+              <li>Nuts and seeds</li><li>Extra-virgin olive oil</li><li>Plain yogurt or kefir</li>
+              <li>Eggs</li><li>Tofu or tempeh</li><li>Salmon and sardines</li>
+            </ul>
+          </article>
+          <article class="food-lane food-lane-build reveal">
+            <div class="lane-heading"><span>Choose to fit</span><strong>Context matters</strong></div>
+            <ul>
+              <li><strong>Protein:</strong> favor fish, poultry, eggs, soy, dairy, and legumes; keep unprocessed red meat modest</li>
+              <li><strong>Carbohydrate:</strong> potatoes, brown rice, quinoa, whole-grain bread, fruit, or beans</li>
+              <li><strong>Fat:</strong> olive oil, nuts, seeds, avocado, or fish more often than butter-heavy foods</li>
+              <li><strong>Hydration:</strong> water to thirst; needs change with heat, training, illness, and pregnancy</li>
+            </ul>
+          </article>
+          <article class="food-lane food-lane-limit reveal">
+            <div class="lane-heading"><span>Limit as defaults</span><strong>Frequency matters</strong></div>
+            <ul>
+              <li><strong>Processed meat:</strong> bacon, hot dogs, sausage, salami, pepperoni, jerky, ham, and deli meat</li>
+              <li><strong>Liquid sugar:</strong> soda, sweet tea, energy drinks, fruit drinks, and dessert-style coffee</li>
+              <li><strong>Engineered snacks:</strong> chips, candy, packaged pastries, and foods that make stopping unusually hard</li>
+              <li><strong>Alcohol:</strong> none gives the lowest alcohol-related cancer risk</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="example-strip reveal">
+          <article><span>Breakfast</span><p>Oats + berries + plain yogurt + walnuts</p></article>
+          <article><span>Lunch</span><p>Bean or chicken bowl + whole grain + vegetables</p></article>
+          <article><span>Dinner</span><p>Salmon or tofu + greens + potatoes + olive oil</p></article>
+          <article><span>Snack</span><p>Fruit + nuts, hummus, or plain dairy</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="container">
+        <header class="section-heading reveal">
+          <div>
+            <span class="section-number">03</span>
+            <p class="eyebrow">American grocery survival</p>
+          </div>
+          <div>
+            <h2>Read the shelf correctly</h2>
+            <p>Processing is not one thing. Freezing and canning can preserve healthy food; processed meat and sugar drinks deserve much more attention than a long but harmless ingredient name.</p>
+          </div>
+        </header>
+
+        <div class="filter-toolbar reveal" role="group" aria-label="Filter grocery guidance">
+          <button type="button" class="filter-button is-active" data-filter="all" aria-controls="decision-grid" aria-pressed="true">All</button>
+          <button type="button" class="filter-button" data-filter="keep" aria-controls="decision-grid" aria-pressed="false">Keep</button>
+          <button type="button" class="filter-button" data-filter="compare" aria-controls="decision-grid" aria-pressed="false">Compare</button>
+          <button type="button" class="filter-button" data-filter="limit" aria-controls="decision-grid" aria-pressed="false">Limit</button>
+          <button type="button" class="filter-button" data-filter="uncertain" aria-controls="decision-grid" aria-pressed="false">Uncertain</button>
+        </div>
+        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+        <div class="decision-grid" id="decision-grid">
+          <article class="decision-card reveal" data-topic="keep">
+            <div class="decision-top"><span class="decision-state state-keep">Keep</span><span>Frozen food</span></div>
+            <h3>Plain frozen produce is excellent.</h3>
+            <p>Vegetables and fruit can match or beat fresh produce stored for days. Watch sauces, added sugar, and sodium, not the freezer.</p>
+            <small>Examples: frozen berries, broccoli, spinach, peas, fish</small>
+          </article>
+          <article class="decision-card reveal" data-topic="keep">
+            <div class="decision-top"><span class="decision-state state-keep">Keep</span><span>Canned food</span></div>
+            <h3>Cans can make a healthy diet easier.</h3>
+            <p>Choose no-salt-added beans and vegetables, fruit in water or juice, and low-mercury fish. Drain and rinse when useful.</p>
+            <small>Avoid swollen, leaking, badly rusted, or seam-dented cans</small>
+          </article>
+          <article class="decision-card reveal" data-topic="limit">
+            <div class="decision-top"><span class="decision-state state-limit">Limit</span><span>Processed meat</span></div>
+            <h3>"Uncured" is still processed.</h3>
+            <p>Celery powder can supply nitrate or nitrite. Organic bacon, deli turkey, jerky, and salami do not become prevention foods.</p>
+            <small>Swap in fresh poultry, fish, eggs, hummus, beans, or leftovers</small>
+          </article>
+          <article class="decision-card reveal" data-topic="limit">
+            <div class="decision-top"><span class="decision-state state-limit">Treat</span><span>Ice cream</span></div>
+            <h3>The main issue is not the gum.</h3>
+            <p>Ice cream is easy to overeat and often high in added sugar, saturated fat, and calories. Carrageenan or gums are not proven human carcinogens.</p>
+            <small>Enjoy dessert intentionally; do not market it to yourself as health food</small>
+          </article>
+          <article class="decision-card reveal" data-topic="uncertain">
+            <div class="decision-top"><span class="decision-state state-uncertain">Early evidence</span><span>Emulsifiers</span></div>
+            <h3>Worth watching, not fearing.</h3>
+            <p>Some additives alter microbiome measures in early studies, but human disease and cancer effects are not established.</p>
+            <small>Reducing packaged snack foods lowers exposure without obsessing over one ingredient</small>
+          </article>
+          <article class="decision-card reveal" data-topic="uncertain">
+            <div class="decision-top"><span class="decision-state state-uncertain">Context</span><span>Sweeteners</span></div>
+            <h3>Water remains the best default.</h3>
+            <p>Diet drinks do hydrate and may reduce sugar and calories when replacing sugary drinks. Long-term weight benefits remain uncertain.</p>
+            <small>Unsweetened tea, coffee, sparkling water, and plain water are simpler</small>
+          </article>
+          <article class="decision-card reveal" data-topic="compare">
+            <div class="decision-top"><span class="decision-state state-compare">Compare</span><span>Eggs</span></div>
+            <h3>Labels describe production, not health outcomes.</h3>
+            <p>USDA-verified cage-free means indoor movement; free-range adds outdoor access without guaranteeing time outside. "Pasture-raised" has no single federal stocking standard.</p>
+            <small>For nutrition, an omega-3 amount on the label is more meaningful</small>
+          </article>
+          <article class="decision-card reveal" data-topic="compare">
+            <div class="decision-top"><span class="decision-state state-compare">Compare</span><span>Organic produce</span></div>
+            <h3>More plants beats a premium label.</h3>
+            <p>Organic diets can lower exposure to some pesticides, but organic farms also use approved pesticides. A clinical or cancer-prevention advantage is unproven.</p>
+            <small>Rinse all produce under running water; skip soap and produce wash</small>
+          </article>
+          <article class="decision-card reveal" data-topic="compare">
+            <div class="decision-top"><span class="decision-state state-compare">Compare</span><span>Grass-fed beef</span></div>
+            <h3>Amount matters more than the feed claim.</h3>
+            <p>Grass-fed beef can contain more omega-3, but far less than oily fish. If you eat red meat, a practical upper range is about 12-18 oz (350-500 g) cooked per week.</p>
+            <small>Grass-fed does not automatically mean organic, local, or humane</small>
+          </article>
+          <article class="decision-card reveal" data-topic="compare">
+            <div class="decision-top"><span class="decision-state state-compare">Compare</span><span>Wild vs farmed</span></div>
+            <h3>Species matters more.</h3>
+            <p>Farmed Atlantic salmon is still nutrient-rich and low in mercury. Wild is not automatically safer or healthier.</p>
+            <small>Good choices: salmon, sardines, trout, herring, shrimp, cod, canned light tuna</small>
+          </article>
+          <article class="decision-card reveal" data-topic="limit">
+            <div class="decision-top"><span class="decision-state state-limit">Avoid</span><span>Raw milk</span></div>
+            <h3>Pasteurization is a prevention tool.</h3>
+            <p>Raw milk can carry Salmonella, E. coli, Campylobacter, and Listeria. Pasteurization does not meaningfully erase its nutrition.</p>
+            <small>Pregnant people, children, older adults, and immunocompromised people face higher risk</small>
+          </article>
+          <article class="decision-card reveal" data-topic="keep">
+            <div class="decision-top"><span class="decision-state state-keep">Keep</span><span>Simple processing</span></div>
+            <h3>Processing can improve safety.</h3>
+            <p>Pasteurizing, freezing, fermenting, milling, and canning can be useful. Highly processed foods vary; a category or long ingredient list alone does not establish harm.</p>
+            <small>Judge the whole food: nutrients, fiber, sodium, sugar, portion, and role</small>
+          </article>
+        </div>
+
+        <div class="label-reader reveal">
+          <div class="label-card" role="group" aria-label="Example nutrition label priorities">
+            <div class="label-title">Nutrition facts <span>scan order</span></div>
+            <ol>
+              <li><span>01</span><div><strong>Serving size</strong><small>How much will you actually eat?</small></div></li>
+              <li><span>02</span><div><strong>Fiber</strong><small>Aim for at least 3 g in grain-based staples</small></div></li>
+              <li><span>03</span><div><strong>Added sugar</strong><small>The 50 g Daily Value is a ceiling reference, not a target</small></div></li>
+              <li><span>04</span><div><strong>Sodium</strong><small>5% DV is low; 20% DV is high per serving</small></div></li>
+              <li><span>05</span><div><strong>Saturated fat</strong><small>Compare foods serving for serving</small></div></li>
+            </ol>
+          </div>
+          <div class="label-examples">
+            <span class="mini-label">Concrete examples</span>
+            <h3>The front sells. The back tells.</h3>
+            <ul>
+              <li><strong>Cereal:</strong> whole grain first, 3+ g fiber, and roughly 6 g or less added sugar is a useful heuristic.</li>
+              <li><strong>Frozen meal:</strong> include vegetables and protein; 500–600 mg sodium is easier to fit than a meal near half the daily limit.</li>
+              <li><strong>Sauce:</strong> 300 mg sodium per tablespoon becomes 1,200 mg at four tablespoons.</li>
+              <li><strong>Ice cream:</strong> 20 g added sugar and 10 g saturated fat makes it dessert, regardless of a "natural" front label.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section kitchen-section" id="kitchen">
+      <div class="container">
+        <header class="section-heading section-heading-light reveal">
+          <div>
+            <span class="section-number">04</span>
+            <p class="eyebrow">A lower-exposure kitchen</p>
+          </div>
+          <div>
+            <h2>Reduce contact without panic</h2>
+            <p>Migration tends to rise with heat, time, wear, and fatty food. Acid matters more for some metals and glazes. Detectable exposure is not automatically a harmful dose.</p>
+          </div>
+        </header>
+
+        <div class="kitchen-rules reveal">
+          <article class="rule-main">
+            <span class="rule-number">01</span>
+            <div><h3>Use glass or ceramic as a simple reheating default.</h3><p>Microwave-safe food-contact plastic may be used as directed. Do not heat foam, takeout tubs, damaged containers, or unknown plastic unless labeled for that use.</p></div>
+          </article>
+          <article><span>02</span><p>Let oily or acidic food cool before putting it into plastic not designed for hot filling.</p></article>
+          <article><span>03</span><p>Replace cracked, warped, heavily scored plastic and badly peeling or delaminating coatings.</p></article>
+          <article><span>04</span><p>Transfer takeout before reheating. Do not store food long-term in grease-resistant wrappers.</p></article>
+        </div>
+
+        <div class="material-grid">
+          <article class="material-card material-card-best reveal">
+            <span class="material-status">Strong defaults</span>
+            <h3>Glass + stainless</h3>
+            <p>Reliable for storage, reheating, and most cooking. Stainless can release more nickel during long acidic cooks, which matters most to people with nickel sensitivity.</p>
+          </article>
+          <article class="material-card material-card-best reveal">
+            <span class="material-status">Strong defaults</span>
+            <h3>Cast iron + enamel</h3>
+            <p>Durable and useful. Cast iron adds variable iron to food; people with iron-overload disorders should limit long acidic cooking and ask their clinician.</p>
+          </article>
+          <article class="material-card material-card-manage reveal">
+            <span class="material-status">Use correctly</span>
+            <h3>PTFE nonstick</h3>
+            <p>Normal controlled use has not been shown to cause cancer. Never preheat empty, never broil, ventilate, and stay below the maker's limit, commonly 500&deg;F / 260&deg;C.</p>
+          </article>
+          <article class="material-card material-card-manage reveal">
+            <span class="material-status">Use correctly</span>
+            <h3>Plastic</h3>
+            <p>Best for cool storage. Use only food-contact products as intended, avoid heating unknown or damaged plastic, and replace worn pieces gradually.</p>
+          </article>
+          <article class="material-card material-card-context reveal">
+            <span class="material-status">Context</span>
+            <h3>Cans + BPA-free</h3>
+            <p>Canned foods can raise bisphenol exposure. FDA permits certain BPA uses, while the health significance of typical exposure remains under study. Nutritious cans remain reasonable.</p>
+          </article>
+          <article class="material-card material-card-context reveal">
+            <span class="material-status">Context</span>
+            <h3>Aluminum + silicone</h3>
+            <p>Use reputable food-grade products. Do not store tomato, citrus, or very salty food in bare aluminum. Respect silicone temperature limits and replace degraded pieces.</p>
+          </article>
+          <article class="material-card material-card-avoid reveal">
+            <span class="material-status">Avoid</span>
+            <h3>Questionable glazes</h3>
+            <p>Avoid pottery labeled decorative or not food-safe, damaged glazes, and pieces whose maker cannot confirm lead compliance. Antique or traditional pieces may warrant testing.</p>
+          </article>
+          <article class="material-card material-card-uncertain reveal">
+            <span class="material-status">Evidence developing</span>
+            <h3>Microplastics</h3>
+            <p>Microplastics are measurable in food and human samples, but whether typical household exposure causes disease, including cancer, remains uncertain.</p>
+          </article>
+        </div>
+
+        <div class="kitchen-verdict reveal">
+          <div><span class="verdict-temp">500&deg;F</span><small>common upper limit for nonstick</small></div>
+          <p><strong>PTFE is not the same as PFOA.</strong> Severe overheating can create hazardous fumes. Ordinary low- or medium-heat cooking with an intact pan is a different exposure.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section train-section" id="train">
+      <div class="container">
+        <header class="section-heading reveal">
+          <div>
+            <span class="section-number">05</span>
+            <p class="eyebrow">Capacity and recovery</p>
+          </div>
+          <div>
+            <h2>Train for the life you want to keep</h2>
+            <p>Cardio protects the heart and metabolic system. Strength preserves muscle, bone, function, and independence. Both belong in prevention.</p>
+          </div>
+        </header>
+
+        <div class="training-dashboard">
+          <article class="training-metric training-metric-main reveal">
+            <span class="metric-label">Aerobic target</span>
+            <strong>150–300</strong>
+            <p>moderate minutes per week</p>
+            <small>or 75–150 vigorous minutes</small>
+          </article>
+          <article class="training-metric reveal">
+            <span class="metric-label">Strength</span>
+            <strong>2+</strong>
+            <p>nonconsecutive days</p>
+            <small>all major muscle groups</small>
+          </article>
+          <article class="training-metric reveal">
+            <span class="metric-label">Steps</span>
+            <strong>7k+</strong>
+            <p>a practical direction</p>
+            <small>not a magic or official threshold</small>
+          </article>
+          <article class="training-metric reveal">
+            <span class="metric-label">Sitting</span>
+            <strong>30–60</strong>
+            <p>minutes, then move</p>
+            <small>2–5 minutes is a useful tactic</small>
+          </article>
+        </div>
+
+        <div class="week-plan reveal">
+          <div class="week-plan-heading">
+            <span class="mini-label">Example, not a prescription</span>
+            <h3>A repeatable week</h3>
+          </div>
+          <div class="week-days">
+            <article><span>Mon</span><strong>Full-body strength</strong><small>45 min + easy walk</small></article>
+            <article><span>Tue</span><strong>Zone 2 cardio</strong><small>30–45 min</small></article>
+            <article><span>Wed</span><strong>Walk + mobility</strong><small>Break up sitting</small></article>
+            <article><span>Thu</span><strong>Full-body strength</strong><small>Progress gradually</small></article>
+            <article><span>Fri</span><strong>Cardio</strong><small>Intervals or steady work</small></article>
+            <article><span>Sat</span><strong>Long easy activity</strong><small>Hike, sport, bike, walk</small></article>
+            <article><span>Sun</span><strong>Recover</strong><small>Light movement and prep</small></article>
+          </div>
+        </div>
+
+        <div class="recovery-grid">
+          <article class="recovery-card reveal">
+            <span class="recovery-icon" aria-hidden="true">Zz</span>
+            <h3>Sleep 7–9 hours</h3>
+            <p>Keep wake time reasonably stable, dim light near bedtime, and make the room cool, dark, and quiet.</p>
+          </article>
+          <article class="recovery-card reveal">
+            <span class="recovery-icon" aria-hidden="true">O2</span>
+            <h3>Do not normalize apnea signs</h3>
+            <p>Loud snoring, witnessed pauses, choking, morning headaches, resistant hypertension, and drowsy driving deserve evaluation.</p>
+          </article>
+          <article class="recovery-card reveal">
+            <span class="recovery-icon" aria-hidden="true">P</span>
+            <h3>Eat enough protein</h3>
+            <p>Active adults often use 1.2–1.6 g/kg/day. Spread useful amounts across meals; individual needs change with age, goals, and kidney health.</p>
+          </article>
+          <article class="recovery-card reveal">
+            <span class="recovery-icon" aria-hidden="true">+</span>
+            <h3>Protect connection</h3>
+            <p>Regular contact, shared meals, meaningful roles, and asking for help are health behaviors, not soft extras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section supplement-section" id="supplements">
+      <div class="container">
+        <header class="section-heading section-heading-light reveal">
+          <div>
+            <span class="section-number">06</span>
+            <p class="eyebrow">Supplements</p>
+          </div>
+          <div>
+            <h2>Use a scalpel, not a stack</h2>
+            <p>A supplement should solve a defined problem. It should not substitute for food, training, sleep, treatment, or screening.</p>
+          </div>
+        </header>
+
+        <div class="supplement-hero reveal">
+          <div>
+            <span class="supplement-grade">A</span>
+            <span class="mini-label">Strong for the stated use</span>
+            <h3>Creatine monohydrate</h3>
+            <p>For healthy adults doing resistance or high-intensity training, 3–5 g daily can improve strength, training capacity, and lean-mass gains. Loading is optional.</p>
+          </div>
+          <ul>
+            <li><strong>Choose:</strong> plain creatine monohydrate</li>
+            <li><strong>Expect:</strong> some water-weight gain</li>
+            <li><strong>Know:</strong> cognition evidence is still mixed</li>
+            <li><strong>Ask first:</strong> kidney disease or pregnancy</li>
+          </ul>
+        </div>
+
+        <div class="supplement-columns">
+          <article class="supplement-column reveal">
+            <div class="supplement-column-heading"><span class="column-dot dot-useful"></span><div><strong>Often useful</strong><small>when the need is real</small></div></div>
+            <ul>
+              <li><strong>Psyllium</strong><span>Start with 3–5 g and increase gradually; take each dose with at least 8 oz / 240 mL water and follow medicine-spacing directions</span></li>
+              <li><strong>Protein powder</strong><span>A convenience when food does not meet training or nutrition needs</span></li>
+              <li><strong>Vitamin B12</strong><span>Essential for vegans and specific deficiency or absorption risks</span></li>
+            </ul>
+          </article>
+          <article class="supplement-column reveal">
+            <div class="supplement-column-heading"><span class="column-dot dot-conditional"></span><div><strong>Conditional</strong><small>person, diet, or lab dependent</small></div></div>
+            <ul>
+              <li><strong>Omega-3</strong><span>Prefer two fish servings weekly; consider algae or fish oil if intake is absent</span></li>
+              <li><strong>Vitamin D</strong><span>Treat deficiency or inadequate intake; more is not better when replete</span></li>
+              <li><strong>Iron, calcium, magnesium</strong><span>Fill a demonstrated gap; avoid blind megadosing</span></li>
+              <li><strong>Probiotics</strong><span>Evidence depends on the exact strain and condition</span></li>
+            </ul>
+          </article>
+          <article class="supplement-column reveal">
+            <div class="supplement-column-heading"><span class="column-dot dot-skip"></span><div><strong>Usually skip</strong><small>marketing ahead of outcomes</small></div></div>
+            <ul>
+              <li><strong>Longevity stacks</strong><span>NMN, NR, resveratrol, fisetin, and similar products have not extended human life</span></li>
+              <li><strong>Detox products</strong><span>No supplement cleanses the body or prevents cancer</span></li>
+              <li><strong>Megadose antioxidants</strong><span>High-dose beta-carotene supplements raise lung-cancer risk in smokers or people with asbestos exposure; vitamin E pills do not prevent cancer</span></li>
+              <li><strong>Proprietary blends</strong><span>Hidden doses make benefit and interaction risk harder to judge</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="quality-note reveal">
+          <div class="quality-seals" aria-hidden="true"><span>USP</span><span>NSF</span></div>
+          <p><strong>Buy verification, not promises.</strong> Genuine USP Verified or NSF Certified marks help verify identity, dose, contaminants, and manufacturing. They do not prove benefit, personal safety, or freedom from interactions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prevent-section" id="prevent">
+      <div class="container">
+        <header class="section-heading reveal">
+          <div>
+            <span class="section-number">07</span>
+            <p class="eyebrow">Prevention beyond food</p>
+          </div>
+          <div>
+            <h2>Do not leave medicine out of health</h2>
+            <p>A healthy lifestyle and appropriate medical care are partners. Screening, vaccination, and treatment can prevent outcomes that supplements cannot.</p>
+          </div>
+        </header>
+
+        <div class="prevention-bands">
+          <article class="prevention-band prevention-band-red reveal">
+            <span class="band-label">Avoid</span>
+            <div><h3>Combustible tobacco and secondhand smoke</h3><p>If you smoke, counseling plus varenicline, combination nicotine replacement, or bupropion improves quitting success. Call 1-800-QUIT-NOW.</p></div>
+          </article>
+          <article class="prevention-band prevention-band-amber reveal">
+            <span class="band-label">Minimize</span>
+            <div><h3>Alcohol</h3><p>For cancer prevention, none is lowest risk. If you drink, reducing both drinking days and drinks per occasion lowers exposure.</p></div>
+          </article>
+          <article class="prevention-band prevention-band-green reveal">
+            <span class="band-label">Do</span>
+            <div><h3>HPV and hepatitis B vaccination</h3><p>These vaccines prevent infections that can lead to cervical, anal, penile, throat, and liver cancers. Follow the current CDC schedule.</p></div>
+          </article>
+          <article class="prevention-band prevention-band-blue reveal">
+            <span class="band-label">Check</span>
+            <div><h3>Blood pressure, lipids, and glucose</h3><p>Confirm elevated blood pressure outside the clinic. Use overall cardiovascular risk, not one number, to guide treatment decisions.</p></div>
+          </article>
+        </div>
+
+        <div class="protection-grid">
+          <article class="protection-card reveal"><span>UV</span><h3>Sun</h3><p>Use shade, clothing, sunglasses, and broad-spectrum SPF 30+ when UV exposure is meaningful. Never use tanning beds.</p></article>
+          <article class="protection-card reveal"><span>Rn</span><h3>Radon</h3><p>Test every home. EPA recommends mitigation at 4 pCi/L or higher and consideration between 2 and 4.</p></article>
+          <article class="protection-card reveal"><span>AQ</span><h3>Air</h3><p>Use AirNow during smoke or pollution events. Improve filtration and use a well-fitted N95 when exposure is high.</p></article>
+          <article class="protection-card reveal"><span>OH</span><h3>Oral health</h3><p>Brush twice with fluoride toothpaste and clean between teeth daily. Evaluate persistent sores, bleeding, pain, or lumps.</p></article>
+        </div>
+
+        <div class="screening-panel reveal">
+          <div class="screening-heading">
+            <span class="mini-label">US preventive guidance</span>
+            <h3>Screen on schedule, not from fear</h3>
+            <p>Age, anatomy, family history, smoking, genetics, prior results, and health status can move these timelines.</p>
+          </div>
+          <div class="screening-list">
+            <article><span>45–75</span><div><strong>Colorectal cancer</strong><p>Annual FIT and colonoscopy every 10 years are options. Ages 76–85 decide selectively; a positive stool test needs colonoscopy.</p></div></article>
+            <article><span>40–74</span><div><strong>Breast cancer</strong><p>Biennial mammography for average-risk women; high-risk plans differ.</p></div></article>
+            <article><span>21–65</span><div><strong>Cervical cancer</strong><p>Cytology and/or high-risk HPV testing intervals depend on age and history.</p></div></article>
+            <article><span>50–80</span><div><strong>Lung cancer</strong><p>Annual low-dose CT for eligible people with 20+ pack-years who smoke or quit within 15 years; health must allow curative treatment.</p></div></article>
+            <article><span>55–69</span><div><strong>Prostate cancer</strong><p>PSA screening is an individual decision after discussing benefits and harms; routine screening is not advised at 70+.</p></div></article>
+          </div>
+        </div>
+
+        <p class="personalization-note reveal"><strong>Personalize this section with a clinician.</strong> Screening recommendations change, and people with symptoms or higher risk should not wait for routine screening ages.</p>
+      </div>
+    </section>
+
+    <section class="section plan-section" id="plan">
+      <div class="container">
+        <header class="section-heading section-heading-light reveal">
+          <div>
+            <span class="section-number">08</span>
+            <p class="eyebrow">Make it real</p>
+          </div>
+          <div>
+            <h2>A four-week rollout</h2>
+            <p>Change defaults in layers. A plan that survives ordinary life is more protective than an extreme protocol that lasts ten days.</p>
+          </div>
+        </header>
+
+        <ol class="rollout-grid">
+          <li class="rollout-card reveal">
+            <span class="rollout-week">Week 01</span>
+            <h3>Fix the food environment</h3>
+            <ul><li>Remove routine sugar drinks</li><li>Buy three easy vegetables and two fruits</li><li>Stock beans, oats, eggs, yogurt, nuts, and frozen food</li><li>Replace two processed-meat meals</li></ul>
+          </li>
+          <li class="rollout-card reveal">
+            <span class="rollout-week">Week 02</span>
+            <h3>Install movement</h3>
+            <ul><li>Schedule two strength sessions</li><li>Walk after one meal daily</li><li>Add two cardio sessions</li><li>Stand or walk every 30–60 minutes</li></ul>
+          </li>
+          <li class="rollout-card reveal">
+            <span class="rollout-week">Week 03</span>
+            <h3>Protect recovery</h3>
+            <ul><li>Set a stable wake time</li><li>Create an 8-hour sleep opportunity</li><li>Prepare tomorrow's breakfast or lunch</li><li>Address snoring, insomnia, or daytime sleepiness</li></ul>
+          </li>
+          <li class="rollout-card reveal">
+            <span class="rollout-week">Week 04</span>
+            <h3>Close prevention gaps</h3>
+            <ul><li>Check blood pressure correctly</li><li>Review vaccines and screening</li><li>Test the home for radon</li><li>Move hot-food storage toward glass or steel as items wear out</li></ul>
+          </li>
+        </ol>
+
+        <div class="not-list reveal">
+          <span class="mini-label">Not required for excellent health</span>
+          <p>Perfect macros. An all-organic cart. A cabinet of supplements. Multi-day fasting. Raw milk. Detoxes. Fear of every can, preservative, seed oil, or scratched surface. A body can be well cared for without becoming a full-time project.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="questions">
+      <div class="container compact-container">
+        <header class="center-heading reveal">
+          <p class="eyebrow">Reality checks</p>
+          <h2>Questions worth asking</h2>
+        </header>
+        <div class="faq-list">
+          <details class="reveal">
+            <summary>Do preservatives and long ingredient lists cause cancer?</summary>
+            <p>Not as a category. Processed meat has convincing evidence and deserves specific action. Many approved preservatives have no established human cancer effect at typical exposure. Judge the food's overall role, dose, frequency, sodium, sugar, fiber, and evidence.</p>
+          </details>
+          <details class="reveal">
+            <summary>Should I throw away all nonstick cookware?</summary>
+            <p>No. Ordinary use of intact PTFE cookware has not been shown to cause cancer. Do not heat it empty, broil it, or exceed its temperature rating. Replace cookware that is badly peeling or delaminating.</p>
+          </details>
+          <details class="reveal">
+            <summary>Is canned food unhealthy because of BPA?</summary>
+            <p>Canned-food intake can increase bisphenol exposure, so rotating dry, frozen, fresh, glass, and canned options is reasonable. Nutritious canned beans, fish, tomatoes, and vegetables can still improve a diet. "BPA-free" does not guarantee every substitute is safer.</p>
+          </details>
+          <details class="reveal">
+            <summary>Are pasture-raised eggs healthier than conventional eggs?</summary>
+            <p>They can differ somewhat with feed and season, but no clinical advantage or cancer-prevention effect is established. "Pasture-raised" has no single federal stocking standard and is mainly a production or welfare choice. Omega-3-enriched eggs make a more specific nutrient claim.</p>
+          </details>
+          <details class="reveal">
+            <summary>Do I need omega-3 capsules?</summary>
+            <p>Most people should start with two weekly servings of low-mercury fish. A fish- or algae-oil supplement can fill a dietary gap, but routine standard-dose fish oil has not prevented cancer or major cardiovascular events in generally healthy adults.</p>
+          </details>
+          <details class="reveal">
+            <summary>Is fasting required for prevention?</summary>
+            <p>No. A consistent eating pattern can help some people manage intake or late-night eating, but fasting is not required for metabolic health, autophagy, cancer prevention, or longevity. Food quality and sustainable energy balance matter more.</p>
+          </details>
+          <details class="reveal">
+            <summary>Can this plan guarantee I will not get cancer?</summary>
+            <p>No. Prevention changes probability, not destiny. Genetics, age, infections, environment, random cellular events, and factors we do not fully understand still matter. Symptoms and personal risk need medical evaluation.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sources-section" id="sources">
+      <div class="container">
+        <header class="section-heading reveal">
+          <div>
+            <span class="section-number">09</span>
+            <p class="eyebrow">Evidence library</p>
+          </div>
+          <div>
+            <h2>Sources behind the guide</h2>
+            <p>Major guidelines, government resources, systematic reviews, and pivotal human studies were favored. Links open in a new tab.</p>
+          </div>
+        </header>
+
+        <div class="source-groups">
+          <details class="source-group reveal" open>
+            <summary><span>Foundation and food</span><small>12 sources</small></summary>
+            <div class="source-list">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/32515498/" target="_blank" rel="noreferrer"><span>01</span><div><strong>American Cancer Society prevention guideline</strong><small>Diet, activity, body weight, and alcohol recommendations for cancer prevention</small></div></a>
+              <a href="https://www.wcrf.org/preventing-cancer/cancer-prevention/our-cancer-prevention-recommendations/" target="_blank" rel="noreferrer"><span>02</span><div><strong>World Cancer Research Fund recommendations</strong><small>Evidence-ranked prevention guidance on food, weight, activity, meat, and alcohol</small></div></a>
+              <a href="https://cdn.realfood.gov/DGA.pdf" target="_blank" rel="noreferrer"><span>03</span><div><strong>Dietary Guidelines for Americans, 2025–2030</strong><small>Federal eating-pattern, nutrient, sodium, added-sugar, and saturated-fat guidance</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/30638909/" target="_blank" rel="noreferrer"><span>04</span><div><strong>Carbohydrate quality and human health</strong><small>Large review linking fiber and whole grains with lower cardiometabolic and colorectal-cancer risk</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/31105044/" target="_blank" rel="noreferrer"><span>05</span><div><strong>NIH ultra-processed diet trial</strong><small>Participants ate roughly 500 extra calories daily and gained weight on the ultra-processed diet</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/38418082/" target="_blank" rel="noreferrer"><span>06</span><div><strong>Ultra-processed food umbrella review</strong><small>Broad adverse associations, while emphasizing that much long-term evidence is observational</small></div></a>
+              <a href="https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet" target="_blank" rel="noreferrer"><span>07</span><div><strong>FDA sodium guidance</strong><small>Daily limit, label percentages, and the connection between sodium and blood pressure</small></div></a>
+              <a href="https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label" target="_blank" rel="noreferrer"><span>08</span><div><strong>FDA added-sugar guidance</strong><small>How to interpret added sugar and its Daily Value on packaged food</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/26514947/" target="_blank" rel="noreferrer"><span>09</span><div><strong>IARC processed-meat evaluation</strong><small>Processed meat causes colorectal cancer; red-meat evidence is more limited</small></div></a>
+              <a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet" target="_blank" rel="noreferrer"><span>10</span><div><strong>NCI alcohol and cancer fact sheet</strong><small>Alcohol causes multiple cancers; lower intake means lower alcohol-related risk</small></div></a>
+              <a href="https://www.fda.gov/food/consumers/advice-about-eating-fish" target="_blank" rel="noreferrer"><span>11</span><div><strong>FDA/EPA fish advice</strong><small>Low-mercury choices and practical seafood frequency guidance</small></div></a>
+              <a href="https://www.fda.gov/food/buy-store-serve-safe-food/raw-milk-misconceptions-and-danger-raw-milk-consumption" target="_blank" rel="noreferrer"><span>12</span><div><strong>FDA raw-milk safety review</strong><small>Documents infection risks and corrects common claims about pasteurization</small></div></a>
+            </div>
+          </details>
+
+          <details class="source-group reveal">
+            <summary><span>Labels, packaging, and cookware</span><small>13 sources</small></summary>
+            <div class="source-list">
+              <a href="https://www.ams.usda.gov/grades-standards/organic-standards" target="_blank" rel="noreferrer"><span>13</span><div><strong>USDA Organic Standards</strong><small>What the organic seal governs and what it does not guarantee</small></div></a>
+              <a href="https://www.ams.usda.gov/publications/content/cage-free-verification-usda-graded-shell-eggs" target="_blank" rel="noreferrer"><span>14</span><div><strong>USDA cage-free verification</strong><small>Defines cage-free housing without implying superior human nutrition</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/37930102/" target="_blank" rel="noreferrer"><span>15</span><div><strong>Organic food and health systematic review</strong><small>Lower exposure biomarkers, but uncertain long-term clinical advantage</small></div></a>
+              <a href="https://www.fda.gov/consumers/consumer-updates/7-tips-cleaning-fruits-vegetables" target="_blank" rel="noreferrer"><span>16</span><div><strong>FDA produce-washing guidance</strong><small>Running water, rubbing, and drying without soap or commercial wash</small></div></a>
+              <a href="https://www.fda.gov/food/food-packaging-other-substances-come-contact-food-information-consumers/bisphenol-bpa-use-food-contact-application" target="_blank" rel="noreferrer"><span>17</span><div><strong>FDA review of BPA in food contact</strong><small>Current US regulatory position and authorized packaging uses</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/21450549/" target="_blank" rel="noreferrer"><span>18</span><div><strong>Food packaging intervention study</strong><small>Fresh-food and canned-food periods produced measurable changes in BPA and phthalate metabolites</small></div></a>
+              <a href="https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods" target="_blank" rel="noreferrer"><span>19</span><div><strong>FDA microplastics review</strong><small>Exposure is under study; current food-risk evidence remains insufficient</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/37343248/" target="_blank" rel="noreferrer"><span>20</span><div><strong>Plastic-container release study</strong><small>Laboratory evidence that microwaving and wear can release micro- and nanoplastics</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/25706449/" target="_blank" rel="noreferrer"><span>21</span><div><strong>PTFE fume review</strong><small>Overheating can cause acute polymer-fume illness; normal use is a distinct exposure</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/38043561/" target="_blank" rel="noreferrer"><span>22</span><div><strong>IARC evaluation of PFOA and PFOS</strong><small>Hazard classifications for sustained systemic PFAS exposure, not proof about ordinary PTFE-pan use</small></div></a>
+              <a href="https://www.fda.gov/food/process-contaminants-food/authorized-uses-pfas-food-contact-applications" target="_blank" rel="noreferrer"><span>23</span><div><strong>FDA PFAS packaging update</strong><small>Intentional grease-proofing uses were phased out of authorized US paper packaging</small></div></a>
+              <a href="https://www.fda.gov/food/environmental-contaminants-food/lead-food-and-foodwares" target="_blank" rel="noreferrer"><span>24</span><div><strong>FDA lead in foodware guidance</strong><small>Lead risks from improper glazes and some imported or artisanal cookware</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/23984718/" target="_blank" rel="noreferrer"><span>25</span><div><strong>Metal release from stainless cookware</strong><small>Nickel and chromium release can rise with new pans and long acidic cooking</small></div></a>
+            </div>
+          </details>
+
+          <details class="source-group reveal">
+            <summary><span>Movement, recovery, and preventive care</span><small>12 sources</small></summary>
+            <div class="source-list">
+              <a href="https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines" target="_blank" rel="noreferrer"><span>26</span><div><strong>US Physical Activity Guidelines</strong><small>Aerobic, strength, sedentary-time, and age-specific recommendations</small></div></a>
+              <a href="https://www.nhlbi.nih.gov/health/sleep/how-much-sleep" target="_blank" rel="noreferrer"><span>27</span><div><strong>NHLBI sleep-duration guidance</strong><small>Age-based sleep needs and the adult 7–9 hour range</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/23343063/" target="_blank" rel="noreferrer"><span>28</span><div><strong>Smoking and mortality in the United States</strong><small>Current smokers lost more than a decade of life; earlier quitting avoided most excess mortality</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/26724178/" target="_blank" rel="noreferrer"><span>29</span><div><strong>Blood-pressure treatment meta-analysis</strong><small>Lowering systolic pressure reduced cardiovascular events, stroke, and mortality</small></div></a>
+              <a href="https://www.cdc.gov/vaccines-adults/recommended-vaccines/" target="_blank" rel="noreferrer"><span>30</span><div><strong>CDC adult vaccination schedule</strong><small>Current age- and risk-based vaccine recommendations</small></div></a>
+              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening" target="_blank" rel="noreferrer"><span>31</span><div><strong>USPSTF colorectal screening</strong><small>Screening ages, intervals, and accepted test options</small></div></a>
+              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening" target="_blank" rel="noreferrer"><span>32</span><div><strong>USPSTF breast screening</strong><small>Biennial mammography for average-risk women ages 40–74</small></div></a>
+              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening" target="_blank" rel="noreferrer"><span>33</span><div><strong>USPSTF cervical screening</strong><small>Age-appropriate cytology and HPV-testing strategies</small></div></a>
+              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening" target="_blank" rel="noreferrer"><span>34</span><div><strong>USPSTF lung screening</strong><small>Annual low-dose CT criteria for people with substantial smoking history</small></div></a>
+              <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/prostate-cancer-screening" target="_blank" rel="noreferrer"><span>35</span><div><strong>USPSTF prostate screening</strong><small>Shared decision-making for PSA screening and its potential harms</small></div></a>
+              <a href="https://www.epa.gov/radon" target="_blank" rel="noreferrer"><span>36</span><div><strong>EPA radon guidance</strong><small>Testing, action levels, and home mitigation</small></div></a>
+              <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noreferrer"><span>37</span><div><strong>AirNow Air Quality Index</strong><small>Actionable air-pollution and wildfire-smoke categories</small></div></a>
+            </div>
+          </details>
+
+          <details class="source-group reveal">
+            <summary><span>Supplements</span><small>10 sources</small></summary>
+            <div class="source-list">
+              <a href="https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/" target="_blank" rel="noreferrer"><span>38</span><div><strong>NIH ODS exercise supplements</strong><small>Creatine efficacy, dosing, and safety evidence</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/42027564/" target="_blank" rel="noreferrer"><span>39</span><div><strong>2026 creatine meta-analysis</strong><small>Strength and body-composition outcomes with resistance training</small></div></a>
+              <a href="https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/" target="_blank" rel="noreferrer"><span>40</span><div><strong>NIH ODS omega-3 review</strong><small>Food sources, supplement evidence, dosing, and interactions</small></div></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/30415637/" target="_blank" rel="noreferrer"><span>41</span><div><strong>VITAL omega-3 trial</strong><small>Routine supplementation did not reduce major cardiovascular events or cancer overall</small></div></a>
+              <a href="https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/" target="_blank" rel="noreferrer"><span>42</span><div><strong>NIH ODS vitamin D review</strong><small>Requirements, deficiency, upper limits, and health-outcome evidence</small></div></a>
+              <a href="https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/" target="_blank" rel="noreferrer"><span>43</span><div><strong>NIH ODS magnesium review</strong><small>Requirements, food sources, supplement limits, and interactions</small></div></a>
+              <a href="https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/" target="_blank" rel="noreferrer"><span>44</span><div><strong>NIH ODS multivitamin review</strong><small>Mixed evidence and no established mortality or cancer-prevention benefit</small></div></a>
+              <a href="https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/" target="_blank" rel="noreferrer"><span>45</span><div><strong>NIH ODS probiotics review</strong><small>Benefits are strain- and condition-specific, not universal</small></div></a>
+              <a href="https://www.usp.org/verification-services/verified-mark" target="_blank" rel="noreferrer"><span>46</span><div><strong>USP Verified program</strong><small>Independent checks for supplement identity, strength, and manufacturing quality</small></div></a>
+              <a href="https://www.nsf.org/consumer-resources/health-and-safety-tips/dietary-supplements" target="_blank" rel="noreferrer"><span>47</span><div><strong>NSF supplement certification</strong><small>Quality and contaminant testing, including sport-specific certification</small></div></a>
+            </div>
+          </details>
+        </div>
+
+        <div class="source-method reveal">
+          <p><strong>Method:</strong> PubMed, major systematic reviews, US government guidance, and international cancer-prevention guidance were reviewed through August 19, 2026. Recommendations were ranked by human outcomes, consistency, and practical impact. This is a curated evidence review, not a registered systematic review.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 18h7l4-11 5 19 4-8h6"></path></svg></span>
+          <span class="brand-copy"><strong>The Health Standard</strong><small>prevention over perfection</small></span>
+        </a>
+        <p>An independent educational guide for making practical health decisions.</p>
+        <p class="footer-companion">Curious about fasting specifically? See the companion guide, <a href="index.html">The Fasting Window</a>.</p>
+      </div>
+      <div class="footer-actions">
+        <button class="button button-small share-button" type="button">Share guide</button>
+        <button class="button button-small print-button" type="button">Print / save PDF</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Evidence reviewed August 2026</span>
+      <span>Educational only, not personal medical advice</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="prevention.js"></script>
+</body>
+</html>
